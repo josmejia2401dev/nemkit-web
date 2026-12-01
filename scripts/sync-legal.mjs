@@ -19,15 +19,20 @@ const source = path.resolve(
   here,
   "../../nemkit/src/modules/foundation/legal/legal.content.js",
 );
+const constants = path.resolve(
+  here,
+  "../../nemkit/src/modules/foundation/legal/legal.constants.js",
+);
 const target = path.resolve(here, "../src/app/content/legal.generated.ts");
 
-if (!fs.existsSync(source)) {
+if (!fs.existsSync(source) || !fs.existsSync(constants)) {
   console.error(`No se encontró la fuente legal en ${source}`);
   console.error("Clona nemkit junto a este repo antes de sincronizar.");
   process.exit(1);
 }
 
 const { LEGAL_DOCUMENTS } = require(source);
+const { LEGAL_CONTACT_EMAIL } = require(constants);
 
 const header = `// ARCHIVO GENERADO por scripts/sync-legal.mjs — no editar a mano.
 // Fuente: nemkit/src/modules/foundation/legal/legal.content.js
@@ -55,7 +60,7 @@ export interface LegalDocument {
 
 export const LEGAL_DOCUMENTS: LegalDocument[] = ${JSON.stringify(LEGAL_DOCUMENTS, null, 2)};
 
-export const LEGAL_CONTACT_EMAIL = "contacto@nemkit.com";
+export const LEGAL_CONTACT_EMAIL = ${JSON.stringify(LEGAL_CONTACT_EMAIL)};
 `;
 
 fs.writeFileSync(target, header, "utf8");
