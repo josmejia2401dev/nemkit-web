@@ -1,0 +1,72 @@
+<section class="legal-hero section-shell">
+  <p class="eyebrow">DOCUMENTO LEGAL</p>
+  <h1>{{ document_.title }}</h1>
+  <div class="legal-meta">
+    <span>Versión {{ document_.version }}</span>
+    <i></i>
+    <span>Actualizado el {{ updatedLabel }}</span>
+  </div>
+  <p class="legal-summary">{{ document_.summary }}</p>
+  <div class="legal-switch">
+    <a routerLink="/legal/terminos" [class.is-active]="document_.slug === 'terminos'">
+      Términos y Condiciones
+    </a>
+    <a routerLink="/legal/privacidad" [class.is-active]="document_.slug === 'privacidad'">
+      Política de Datos
+    </a>
+  </div>
+</section>
+
+<section class="legal-body section-shell">
+  @if (document_.notice) {
+    <aside class="legal-notice">
+      <span aria-hidden="true">!</span>
+      <p>{{ document_.notice }}</p>
+    </aside>
+  }
+
+  <nav class="legal-toc" aria-label="Contenido">
+    <p class="legal-toc-title">Contenido</p>
+    <ol>
+      @for (section of document_.sections; track section.id) {
+        <li><a [href]="'#' + section.id">{{ section.title }}</a></li>
+      }
+    </ol>
+  </nav>
+
+  <article class="legal-article">
+    @for (section of document_.sections; track section.id) {
+      <section class="legal-section" [id]="section.id">
+        <h2>{{ section.title }}</h2>
+        @for (paragraph of section.paragraphs ?? []; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (section.bullets?.length) {
+          <ul>
+            @for (bullet of section.bullets; track $index) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+        }
+        @for (paragraph of section.paragraphsAfter ?? []; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </section>
+    }
+  </article>
+
+  <footer class="legal-footer">
+    <p>
+      ¿Tienes dudas? Escríbenos a
+      <a href="mailto:contacto&#64;nemkit.com">contacto&#64;nemkit.com</a>.
+    </p>
+    <p class="legal-fineprint">
+      Esta versión reemplaza cualquier versión anterior. Nemkit puede
+      modificarla en cualquier momento; la versión vigente es la publicada en la
+      plataforma.
+    </p>
+    <a class="legal-counterpart" [routerLink]="['/legal', counterpart.slug]">
+      Leer también: {{ counterpart.title }} <span aria-hidden="true">↗</span>
+    </a>
+  </footer>
+</section>

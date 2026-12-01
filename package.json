@@ -4,7 +4,8 @@
   "description": "Sitio principal de Nemkit y sus productos",
   "scripts": {
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "sync-legal": "node scripts/sync-legal.mjs"
   },
   "private": true,
   "dependencies": {

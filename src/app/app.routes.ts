@@ -19,5 +19,19 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./pages/restaurant/restaurant.page").then((module) => module.RestaurantPageComponent),
   },
+  {
+    path: "legal/terminos",
+    title: "Términos y Condiciones — Nemkit",
+    data: { slug: "terminos" },
+    loadComponent: () =>
+      import("./pages/legal/legal.page").then((module) => module.LegalPageComponent),
+  },
+  {
+    path: "legal/privacidad",
+    title: "Política de Tratamiento de Datos — Nemkit",
+    data: { slug: "privacidad" },
+    loadComponent: () =>
+      import("./pages/legal/legal.page").then((module) => module.LegalPageComponent),
+  },
   { path: "**", redirectTo: "" },
 ];
