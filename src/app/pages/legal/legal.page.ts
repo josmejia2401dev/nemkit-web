@@ -1,6 +1,10 @@
 import { Component, inject } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { LEGAL_DOCUMENTS, LegalDocument } from "../../content/legal.generated";
+import {
+  LEGAL_CONTACT_EMAIL,
+  LEGAL_DOCUMENTS,
+  LegalDocument,
+} from "../../content/legal.generated";
 
 const MONTHS_ES = [
   "enero",
@@ -41,6 +45,7 @@ export class LegalPageComponent {
   readonly document_: LegalDocument;
   readonly updatedLabel: string;
   readonly counterpart: LegalDocument;
+  readonly contactEmail = LEGAL_CONTACT_EMAIL;
 
   constructor() {
     const slug = String(this.route.snapshot.data["slug"] ?? "terminos");
