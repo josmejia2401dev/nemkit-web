@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { HOME_FAQ, INVENTORY, PLATFORM_FEATURES, PRODUCTS, RESTAURANT } from "../../content/products";
+import { GYM, HOME_FAQ, INVENTORY, PLATFORM_FEATURES, PRODUCTS, RESTAURANT } from "../../content/products";
 import { ProductCardComponent } from "../../shared/product-card/product-card.component";
 import { ProductVisualComponent } from "../../shared/product-visual/product-visual.component";
 
@@ -13,6 +13,7 @@ import { ProductVisualComponent } from "../../shared/product-visual/product-visu
 export class HomePageComponent {
   readonly inventory = INVENTORY;
   readonly restaurant = RESTAURANT;
+  readonly gym = GYM;
   readonly products = PRODUCTS;
   readonly platformFeatures = PLATFORM_FEATURES;
   readonly faq = HOME_FAQ;

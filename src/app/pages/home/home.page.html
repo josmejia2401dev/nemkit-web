@@ -1,15 +1,16 @@
 <section class="nk-home-hero section-shell">
   <div class="nk-home-copy">
-    <p class="eyebrow"><span></span> DOS PRODUCTOS. UNA MISMA BASE.</p>
-    <h1>Elige cómo operar.<br /><em>Inventory o Restaurant.</em></h1>
+    <p class="eyebrow"><span></span> TRES PRODUCTOS. UNA MISMA BASE.</p>
+    <h1>Elige cómo operar.<br /><em>Inventory, Restaurant o Gym.</em></h1>
     <p class="nk-home-description">
-      Nemkit reúne dos productos independientes para negocios reales: Inventory
-      para tiendas que venden productos y Restaurant para mesas, cocina y
-      comandas. Cada uno con su propia cuenta, su propio flujo y su propia app.
+      Nemkit reúne tres productos independientes para negocios reales: Inventory
+      para tiendas, Restaurant para mesas y cocina, y Gym para clientes,
+      membresías y asistencia. Cada uno con su propia cuenta y su propia app.
     </p>
     <div class="nk-home-actions">
       <a class="button" routerLink="/inventory">Ver Inventory <span aria-hidden="true">↗</span></a>
       <a class="text-link" routerLink="/restaurant">Ver Restaurant <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/gym">Ver Gym <span aria-hidden="true">↗</span></a>
     </div>
     <div class="nk-home-proof">
       <span>✓</span> Sin tarjeta
@@ -29,15 +30,21 @@
       <span class="nk-visual-label">RESTAURANT · COCINA</span>
       <app-product-visual kind="kitchen" productId="restaurant" />
     </div>
+    <div class="nk-home-visual-item nk-home-visual-item--gym">
+      <span class="nk-visual-label">GYM · MEMBRESÍAS Y ASISTENCIA</span>
+      <app-product-visual kind="gym-dashboard" productId="gym" />
+    </div>
   </div>
 </section>
 
-<section class="nk-home-strip" aria-label="Dos productos">
+<section class="nk-home-strip" aria-label="Tres productos">
   <div class="section-shell nk-home-strip-inner">
     <span>UN PRODUCTO PARA CADA OPERACIÓN</span>
     <strong><i>▦</i> TIENDAS Y RETAIL</strong>
     <b></b>
     <strong><i>🍽</i> RESTAURANTES Y COCINA</strong>
+    <b></b>
+    <strong><i>🏋</i> GIMNASIOS Y MEMBRESÍAS</strong>
     <b></b>
     <strong><i>✓</i> LA MISMA BASE NEMKIT</strong>
   </div>
@@ -84,13 +91,24 @@
       </ul>
       <a class="text-link" routerLink="/restaurant">Conocer Restaurant <span>↗</span></a>
     </article>
+    <article class="nk-compare-card nk-compare-card--gym">
+      <h3>Gym</h3>
+      <p>Si gestionas clientes, membresías y accesos.</p>
+      <ul>
+        <li><span>✓</span> Gimnasios, estudios y boxes.</li>
+        <li><span>✓</span> Planes y membresías con vencimiento.</li>
+        <li><span>✓</span> Pagos, gastos y reportes.</li>
+        <li><span>✓</span> Asistencia y notificaciones por correo.</li>
+      </ul>
+      <a class="text-link" routerLink="/gym">Conocer Gym <span>↗</span></a>
+    </article>
   </div>
 </section>
 
 <section id="plataforma" class="nk-platform section-shell">
   <div class="nk-section-heading">
     <p class="eyebrow">BASE COMÚN</p>
-    <h2>Dos productos, la misma tranquilidad.</h2>
+    <h2>Tres productos, la misma tranquilidad.</h2>
     <p>La operación cambia; la base de cuentas, roles y seguridad es la misma.</p>
   </div>
   <div class="nk-platform-grid">
@@ -110,7 +128,7 @@
     <h2>De la decisión a la operación.</h2>
   </div>
   <div class="nk-steps-grid">
-    <article><span>01</span><h3>Elige el producto</h3><p>Inventory para tienda; Restaurant para mesas y cocina.</p></article>
+    <article><span>01</span><h3>Elige el producto</h3><p>Inventory para tienda; Restaurant para mesas y cocina; Gym para membresías y asistencia.</p></article>
     <article><span>02</span><h3>Crea tu cuenta</h3><p>Registra el negocio y empieza con el plan gratuito.</p></article>
     <article><span>03</span><h3>Configura y vende</h3><p>Productos, equipo y primeras operaciones en el mismo día.</p></article>
   </div>
@@ -140,5 +158,6 @@
   <div class="nk-final-actions">
     <a class="button" [href]="inventory.registerUrl">Crear cuenta Inventory <span>↗</span></a>
     <a class="button button--light" [href]="restaurant.registerUrl">Crear cuenta Restaurant <span>↗</span></a>
+    <a class="button button--light" [href]="gym.registerUrl">Crear cuenta Gym <span>↗</span></a>
   </div>
 </section>

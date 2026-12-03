@@ -1,6 +1,6 @@
 import { environment } from "../../environments/environment";
 
-export type ProductId = "inventory" | "restaurant";
+export type ProductId = "inventory" | "restaurant" | "gym";
 
 export interface ProductFeature {
   icon: string;
@@ -20,7 +20,7 @@ export interface ProductRole {
 }
 
 export interface ProductScreenshot {
-  kind: "dashboard" | "pos" | "layaways" | "deliveries" | "kitchen" | "tables" | "order";
+  kind: "dashboard" | "pos" | "layaways" | "deliveries" | "kitchen" | "tables" | "order" | "gym-dashboard" | "gym-memberships" | "gym-attendance" | "gym-payments";
   title: string;
   caption: string;
 }
@@ -37,7 +37,7 @@ export interface ProductContent {
   eyebrow: string;
   tagline: string;
   description: string;
-  accent: "inventory" | "restaurant";
+  accent: "inventory" | "restaurant" | "gym";
   appUrl: string;
   loginUrl: string;
   registerUrl: string;
@@ -60,6 +60,7 @@ const trim = (url: string): string => url.replace(/\/$/, "");
 
 const inventoryApp = trim(environment.inventoryAppUrl);
 const restaurantApp = trim(environment.restaurantAppUrl);
+const gymApp = trim(environment.gymAppUrl);
 
 export const INVENTORY: ProductContent = {
   id: "inventory",
@@ -310,7 +311,128 @@ export const RESTAURANT: ProductContent = {
   ],
 };
 
-export const PRODUCTS: ProductContent[] = [INVENTORY, RESTAURANT];
+
+export const GYM: ProductContent = {
+  id: "gym",
+  name: "Nemkit Gym",
+  slug: "gym",
+  eyebrow: "GIMNASIO · DISPONIBLE",
+  tagline: "Tu gimnasio, en movimiento.",
+  description:
+    "Clientes, planes, membresías, pagos, gastos y asistencia en un solo lugar. Controla quién está activo, qué debe pagar y cuándo entra, sin hojas de cálculo.",
+  accent: "gym",
+  appUrl: gymApp,
+  loginUrl: `${gymApp}/login`,
+  registerUrl: `${gymApp}/register`,
+  heroBullets: [
+    "Clientes y membresías con vencimiento automático",
+    "Pagos, ingresos y gastos del mes",
+    "Asistencia con búsqueda rápida",
+    "Notificaciones por correo a tus clientes",
+  ],
+  audience: [
+    "Gimnasios",
+    "Estudios de entrenamiento",
+    "Boxes de CrossFit",
+    "Centros de yoga y pilates",
+    "Entrenadores independientes",
+    "Gimnasios con planes mensuales",
+  ],
+  features: [
+    {
+      icon: "◉",
+      title: "Clientes",
+      description: "Maestro compartido de clientes con documento, teléfono, correo y consentimiento para promociones.",
+    },
+    {
+      icon: "▤",
+      title: "Planes",
+      description: "Crea planes diarios, semanales, mensuales, trimestrales o anuales con precio y duración.",
+    },
+    {
+      icon: "◷",
+      title: "Membresías",
+      description: "Asigna, renueva y consulta vigencias. El sistema calcula activas, programadas y vencidas.",
+    },
+    {
+      icon: "↗",
+      title: "Ingresos",
+      description: "Registra el pago y la membresía en una sola operación, con método de pago y trazabilidad.",
+    },
+    {
+      icon: "⌁",
+      title: "Gastos",
+      description: "Controla arriendo, servicios, nómina, equipos y mantenimiento por fecha y categoría.",
+    },
+    {
+      icon: "✓",
+      title: "Asistencia",
+      description: "Busca al cliente por documento, nombre o código y registra su ingreso validando la vigencia.",
+    },
+    {
+      icon: "✉",
+      title: "Notificaciones",
+      description: "Envía campañas por correo solo a clientes activos que autorizaron comunicaciones.",
+    },
+    {
+      icon: "◎",
+      title: "Dashboard y reportes",
+      description: "Clientes activos, vencimientos, membresías por plan, ingresos, gastos y ganancia neta.",
+    },
+  ],
+  flow: [
+    {
+      index: "01",
+      title: "Registra al cliente",
+      description: "Crea la ficha con documento, contacto y consentimiento para promociones.",
+    },
+    {
+      index: "02",
+      title: "Asigna un plan y cobra",
+      description: "El pago crea la membresía y calcula la fecha de vencimiento automáticamente.",
+    },
+    {
+      index: "03",
+      title: "Controla el ingreso",
+      description: "Busca al cliente y registra la asistencia; el sistema valida que la membresía esté vigente.",
+    },
+  ],
+  roles: [
+    { name: "ADMIN", description: "Clientes, planes, membresías, pagos, gastos, asistencia y reportes." },
+  ],
+  screenshots: [
+    { kind: "gym-dashboard", title: "Resumen del gimnasio", caption: "Clientes activos, vencimientos y finanzas del mes." },
+    { kind: "gym-memberships", title: "Membresías", caption: "Planes, fechas y renovaciones." },
+    { kind: "gym-attendance", title: "Asistencia", caption: "Búsqueda rápida y registro de ingreso." },
+    { kind: "gym-payments", title: "Ingresos", caption: "Pagos que crean o renuevan membresías." },
+  ],
+  plan: {
+    name: "Gratuito",
+    price: "$0",
+    limits: ["1.000 clientes", "100 planes", "Asistencia y pagos sin límite"],
+    note: "Sin tarjeta. Empieza con tu comunidad y crece cuando lo necesites.",
+  },
+  faq: [
+    {
+      question: "¿Gym maneja clases o entrenadores?",
+      answer: "El MVP se enfoca en clientes, planes, membresías, pagos, gastos y asistencia. La gestión de clases y entrenadores queda para una siguiente etapa.",
+    },
+    {
+      question: "¿Cómo controla los vencimientos?",
+      answer: "Cada membresía tiene fecha de inicio y fin. El sistema calcula automáticamente si está activa, programada o vencida.",
+    },
+    {
+      question: "¿Puedo renovar antes de que venza?",
+      answer: "Sí. Puedes renovar de inmediato o programar la nueva membresía desde el día siguiente al vencimiento.",
+    },
+    {
+      question: "¿Emite factura electrónica?",
+      answer: "No. Los comprobantes son documentos internos de control. La facturación electrónica debe gestionarla el gimnasio con su proveedor autorizado.",
+    },
+  ],
+};
+
+export const PRODUCTS: ProductContent[] = [INVENTORY, RESTAURANT, GYM];
 
 export const PLATFORM_FEATURES = [
   {
@@ -341,17 +463,17 @@ export const PLATFORM_FEATURES = [
   {
     icon: "✳",
     title: "Base Nemkit",
-    description: "La misma base técnica para ambos productos; cada app evoluciona por separado.",
+    description: "La misma base técnica para los tres productos; cada app evoluciona por separado.",
   },
 ];
 
 export const HOME_FAQ = [
   {
     question: "¿Cuál producto elijo?",
-    answer: "Si vendes productos en una tienda o local, elige Inventory. Si tienes mesas, cocina y comandas, elige Restaurant.",
+    answer: "Inventory si vendes productos; Restaurant si tienes mesas y cocina; Gym si gestionas clientes, membresías y asistencia.",
   },
   {
-    question: "¿Puedo tener los dos?",
+    question: "¿Puedo tener más de un producto?",
     answer: "Sí, pero son productos y cuentas independientes. Cada uno tiene su propio registro y su propia operación.",
   },
 ];

@@ -1,9 +1,9 @@
-<div class="pv" [class.pv--restaurant]="productId === 'restaurant'">
+<div class="pv" [class.pv--restaurant]="productId === 'restaurant'" [class.pv--gym]="productId === 'gym'">
   <div class="pv-window">
     <div class="pv-topbar">
       <div class="pv-brand">
         <span></span>
-        nemkit <small>{{ productId === "restaurant" ? "RESTAURANT" : "INVENTORY" }}</small>
+        nemkit <small>{{ productId === "restaurant" ? "RESTAURANT" : productId === "gym" ? "GYM" : "INVENTORY" }}</small>
       </div>
       <div class="pv-user"><i>NM</i><span>Negocio</span></div>
     </div>

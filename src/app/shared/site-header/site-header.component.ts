@@ -1,6 +1,6 @@
 import { Component, HostListener, signal } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
-import { INVENTORY, RESTAURANT } from "../../content/products";
+import { GYM, INVENTORY, RESTAURANT } from "../../content/products";
 
 @Component({
   selector: "app-site-header",
@@ -11,6 +11,7 @@ import { INVENTORY, RESTAURANT } from "../../content/products";
 export class SiteHeaderComponent {
   readonly inventory = INVENTORY;
   readonly restaurant = RESTAURANT;
+  readonly gym = GYM;
   readonly menuOpen = signal(false);
 
   toggleMenu(): void {

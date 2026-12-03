@@ -3,7 +3,7 @@ import { Routes } from "@angular/router";
 export const routes: Routes = [
   {
     path: "",
-    title: "Nemkit — Inventory y Restaurant para tu negocio",
+    title: "Nemkit — Inventory, Restaurant y Gym para tu negocio",
     loadComponent: () =>
       import("./pages/home/home.page").then((module) => module.HomePageComponent),
   },
@@ -18,6 +18,12 @@ export const routes: Routes = [
     title: "Nemkit Restaurant — Mesas, cocina y pedidos",
     loadComponent: () =>
       import("./pages/restaurant/restaurant.page").then((module) => module.RestaurantPageComponent),
+  },
+  {
+    path: "gym",
+    title: "Nemkit Gym — Clientes, membresías y asistencia",
+    loadComponent: () =>
+      import("./pages/gym/gym.page").then((module) => module.GymPageComponent),
   },
   {
     path: "legal/terminos",

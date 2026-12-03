@@ -1,6 +1,6 @@
 <article class="nk-product-card" [class]="'nk-product-card--' + product.accent">
   <div class="nk-product-card-top">
-    <span class="nk-product-icon" aria-hidden="true">{{ product.accent === "restaurant" ? "🍽" : "▦" }}</span>
+    <span class="nk-product-icon" aria-hidden="true">{{ product.accent === "restaurant" ? "🍽" : product.accent === "gym" ? "🏋" : "▦" }}</span>
     <span class="nk-product-status">Disponible</span>
   </div>
 

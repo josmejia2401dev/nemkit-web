@@ -124,6 +124,62 @@ const VISUALS: Record<VisualKind, VisualData> = {
       { title: "Porción de arroz", subtitle: "1 × $18.000", value: "$18.000", tone: "ok" },
     ],
   },
+  "gym-dashboard": {
+    title: "Resumen del gimnasio",
+    subtitle: "Clientes, membresías y finanzas",
+    metrics: [
+      { label: "Clientes", value: "128", hint: "activos", tone: "ok" },
+      { label: "Membresías", value: "96", hint: "vigentes", tone: "ok" },
+      { label: "Por vencer", value: "8", hint: "esta semana", tone: "warn" },
+    ],
+    rows: [
+      { title: "Ingresos del mes", subtitle: "Pagos y renovaciones", value: "$4.2M", tone: "ok" },
+      { title: "Asistencias hoy", subtitle: "Check-in de clientes", value: "37", tone: "ok" },
+      { title: "Membresías vencidas", subtitle: "Requieren renovación", value: "12", tone: "danger" },
+    ],
+  },
+  "gym-memberships": {
+    title: "Membresías",
+    subtitle: "Planes y vencimientos",
+    metrics: [
+      { label: "Activas", value: "96", hint: "vigentes", tone: "ok" },
+      { label: "Programadas", value: "5", hint: "inician pronto", tone: "muted" },
+      { label: "Vencidas", value: "12", hint: "por renovar", tone: "danger" },
+    ],
+    rows: [
+      { title: "Juan Pérez · Mensual", subtitle: "Vence el 31 de diciembre", value: "Activa", tone: "ok" },
+      { title: "Laura Gómez · Trimestral", subtitle: "Inicia el 1 de enero", value: "Programada", tone: "warn" },
+      { title: "Carlos Ruiz · Semanal", subtitle: "Venció el 28 de diciembre", value: "Vencida", tone: "danger" },
+    ],
+  },
+  "gym-attendance": {
+    title: "Asistencia",
+    subtitle: "Control de ingreso",
+    metrics: [
+      { label: "Hoy", value: "37", hint: "ingresos", tone: "ok" },
+      { label: "Semana", value: "214", hint: "asistencias", tone: "ok" },
+      { label: "Mes", value: "890", hint: "registros", tone: "muted" },
+    ],
+    rows: [
+      { title: "Juan Pérez", subtitle: "Documento 1.098.765.432", value: "08:12 a. m.", tone: "ok" },
+      { title: "Laura Gómez", subtitle: "Documento 1.045.223.100", value: "09:03 a. m.", tone: "ok" },
+      { title: "Carlos Ruiz", subtitle: "Membresía vencida", value: "Rechazado", tone: "danger" },
+    ],
+  },
+  "gym-payments": {
+    title: "Ingresos",
+    subtitle: "Pagos y membresías",
+    metrics: [
+      { label: "Mes", value: "$4.2M", hint: "ingresos", tone: "ok" },
+      { label: "Pagos", value: "84", hint: "registrados", tone: "muted" },
+      { label: "Ganancia", value: "$2.7M", hint: "neta", tone: "ok" },
+    ],
+    rows: [
+      { title: "Juan Pérez · Mensual", subtitle: "Efectivo · Hoy", value: "$120.000", tone: "ok" },
+      { title: "Laura Gómez · Trimestral", subtitle: "Nequi · Ayer", value: "$300.000", tone: "ok" },
+      { title: "Carlos Ruiz · Semanal", subtitle: "Transferencia · Ayer", value: "$45.000", tone: "ok" },
+    ],
+  },
 };
 
 @Component({

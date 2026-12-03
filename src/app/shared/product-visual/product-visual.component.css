@@ -12,6 +12,13 @@
   --pv-accent-strong: #b5653a;
 }
 
+:host-context(.pv--gym),
+.pv--gym {
+  --pv-accent: #7dd3fc;
+  --pv-accent-soft: rgba(125, 211, 252, 0.14);
+  --pv-accent-strong: #0369a1;
+}
+
 .pv {
   position: relative;
   width: 100%;

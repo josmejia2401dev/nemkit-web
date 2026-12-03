@@ -39,6 +39,7 @@
   >
     <a routerLink="/inventory" routerLinkActive="is-active" (click)="closeMenu()">Inventory</a>
     <a routerLink="/restaurant" routerLinkActive="is-active" (click)="closeMenu()">Restaurant</a>
+    <a routerLink="/gym" routerLinkActive="is-active" (click)="closeMenu()">Gym</a>
     <a routerLink="/" fragment="plataforma" (click)="closeMenu()">Plataforma</a>
 
     <details class="nav-dropdown">
@@ -46,6 +47,7 @@
       <div class="nav-dropdown-menu">
         <a [href]="inventory.loginUrl">Inventory</a>
         <a [href]="restaurant.loginUrl">Restaurant</a>
+        <a [href]="gym.loginUrl">Gym</a>
       </div>
     </details>
 
@@ -54,6 +56,7 @@
       <div class="nav-dropdown-menu">
         <a [href]="inventory.registerUrl">Inventory</a>
         <a [href]="restaurant.registerUrl">Restaurant</a>
+        <a [href]="gym.registerUrl">Gym</a>
       </div>
     </details>
   </nav>

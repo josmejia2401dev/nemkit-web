@@ -963,6 +963,10 @@ h1, h2, h3 { font-family: var(--font-display); }
   margin-left: auto;
 }
 
+.nk-home-visual-item--gym {
+  width: 82%;
+}
+
 .nk-visual-label {
   display: inline-flex;
   margin-bottom: 7px;
@@ -1041,7 +1045,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .nk-products-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
 }
 
@@ -1067,6 +1071,12 @@ h1, h2, h3 { font-family: var(--font-display); }
   --nk-accent: #e0a458;
   --nk-accent-strong: #b5653a;
   --nk-accent-soft: rgba(224, 164, 88, 0.14);
+}
+
+.nk-product-card--gym {
+  --nk-accent: #7dd3fc;
+  --nk-accent-strong: #0369a1;
+  --nk-accent-soft: rgba(125, 211, 252, 0.14);
 }
 
 .nk-product-card-top {
@@ -1180,7 +1190,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .nk-compare-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
 }
 
@@ -1197,6 +1207,10 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .nk-compare-card--restaurant {
   --nk-accent: #e0a458;
+}
+
+.nk-compare-card--gym {
+  --nk-accent: #7dd3fc;
 }
 
 .nk-compare-card h3 {
@@ -1380,6 +1394,12 @@ h1, h2, h3 { font-family: var(--font-display); }
   --nk-accent: #e0a458;
   --nk-accent-soft: rgba(224, 164, 88, 0.13);
   --nk-accent-strong: #b5653a;
+}
+
+.nk-page--gym {
+  --nk-accent: #7dd3fc;
+  --nk-accent-soft: rgba(125, 211, 252, 0.13);
+  --nk-accent-strong: #0369a1;
 }
 
 .nk-page .eyebrow span,
@@ -1686,7 +1706,8 @@ h1, h2, h3 { font-family: var(--font-display); }
     padding-top: 40px;
   }
 
-  .nk-home-visual-item--restaurant {
+  .nk-home-visual-item--restaurant,
+  .nk-home-visual-item--gym {
     width: 100%;
   }
 
