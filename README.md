@@ -1,11 +1,12 @@
 # nemkit-web
 
-Portal público de **Nemkit** para presentar los dos productos comerciales:
+Portal público de **Nemkit** para presentar sus productos y el servicio de desarrollo a la medida:
 
 | Producto | App | Estado |
 |---|---|---|
 | Nemkit Inventory | `https://neminv.pages.dev` | Disponible |
 | Nemkit Restaurant | `https://nemres.pages.dev` | Disponible |
+| Desarrollo a la medida | `https://nemkit.pages.dev/desarrollo` | Disponible |
 | Nemkit (este portal) | `https://nemkit.pages.dev` | — |
 
 Notify no forma parte de este portal: es un producto privado e interno.
@@ -32,9 +33,11 @@ Producción:
 ## Rutas
 
 ```text
-/           Portal: Inventory + Restaurant
-/inventory  Landing de Nemkit Inventory
-/restaurant Landing de Nemkit Restaurant
+/            Portal: productos + desarrollo a la medida
+/desarrollo  Servicio de desarrollo a la medida y contacto
+/inventory   Landing de Nemkit Inventory
+/restaurant  Landing de Nemkit Restaurant
+/gym         Landing de Nemkit Gym
 ```
 
 ## Build y despliegue
@@ -60,8 +63,9 @@ Netlify sigue funcionando con `netlify.toml` mientras se completa la migración.
 ## Estructura
 
 - `src/app/app.routes.ts`: rutas del portal.
-- `src/app/content/products.ts`: contenido de Inventory y Restaurant.
-- `src/app/pages/`: home, Inventory y Restaurant.
+- `src/app/content/products.ts`: contenido de Inventory, Restaurant y Gym.
+- `src/app/content/custom.ts`: contenido del servicio de desarrollo a la medida.
+- `src/app/pages/`: home, desarrollo, Inventory, Restaurant y Gym.
 - `src/app/shared/`: header, footer, tarjetas, visuales y página de producto.
 - `src/styles.css`: sistema visual y estilos del portal.
 - `src/index.html`: SEO, Open Graph y JSON-LD de Inventory y Restaurant.
