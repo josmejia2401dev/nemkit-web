@@ -37,6 +37,7 @@
     [class.main-nav--open]="menuOpen()"
     aria-label="Principal"
   >
+    <a routerLink="/desarrollo" routerLinkActive="is-active" (click)="closeMenu()">A la medida</a>
     <a routerLink="/inventory" routerLinkActive="is-active" (click)="closeMenu()">Inventory</a>
     <a routerLink="/restaurant" routerLinkActive="is-active" (click)="closeMenu()">Restaurant</a>
     <a routerLink="/gym" routerLinkActive="is-active" (click)="closeMenu()">Gym</a>

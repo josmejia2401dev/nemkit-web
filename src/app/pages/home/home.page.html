@@ -1,14 +1,15 @@
 <section class="nk-home-hero section-shell">
   <div class="nk-home-copy">
-    <p class="eyebrow"><span></span> TRES PRODUCTOS. UNA MISMA BASE.</p>
-    <h1>Elige cómo operar.<br /><em>Inventory, Restaurant o Gym.</em></h1>
+    <p class="eyebrow"><span></span> PRODUCTOS + DESARROLLO A LA MEDIDA.</p>
+    <h1>Elige cómo operar.<br /><em>O construyamos tu software.</em></h1>
     <p class="nk-home-description">
-      Nemkit reúne tres productos independientes para negocios reales: Inventory
-      para tiendas, Restaurant para mesas y cocina, y Gym para clientes,
-      membresías y asistencia. Cada uno con su propia cuenta y su propia app.
+      Nemkit reúne tres productos para negocios reales —Inventory, Restaurant y
+      Gym— y un servicio de desarrollo a la medida para lo que no cabe en una
+      plantilla. Agentes de desarrollo, entregables semanales y un alcance claro.
     </p>
     <div class="nk-home-actions">
-      <a class="button" routerLink="/inventory">Ver Inventory <span aria-hidden="true">↗</span></a>
+      <a class="button" routerLink="/desarrollo">Desarrollo a la medida <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/inventory">Ver Inventory <span aria-hidden="true">↗</span></a>
       <a class="text-link" routerLink="/restaurant">Ver Restaurant <span aria-hidden="true">↗</span></a>
       <a class="text-link" routerLink="/gym">Ver Gym <span aria-hidden="true">↗</span></a>
     </div>
@@ -52,11 +53,34 @@
 
 <section id="productos" class="nk-section section-shell">
   <div class="nk-section-heading">
-    <p class="eyebrow">PRODUCTOS</p>
+    <p class="eyebrow">PRODUCTOS Y SERVICIOS</p>
     <h2>¿Qué necesita tu negocio hoy?</h2>
-    <p>Elige el producto que corresponde a tu operación. No tienes que decidir los dos al mismo tiempo.</p>
+    <p>Elige un producto o construyamos el software que tu operación necesita.</p>
   </div>
   <div class="nk-products-grid">
+    <article class="nk-product-card nk-product-card--custom">
+      <div class="nk-product-card-top">
+        <span class="nk-product-icon" aria-hidden="true">⌘</span>
+        <span class="nk-product-status">Servicio</span>
+      </div>
+      <h3>Desarrollo a la medida</h3>
+      <p class="nk-product-tagline">Construimos lo que tu negocio necesita.</p>
+      <p class="nk-product-description">
+        Webapps, aplicaciones y automatizaciones para pequeñas y medianas
+        empresas. Agentes de desarrollo con IA, revisión humana y entregables
+        semanales.
+      </p>
+      <ul class="nk-product-list">
+        <li><span aria-hidden="true">✓</span>Diagnóstico y propuesta en días</li>
+        <li><span aria-hidden="true">✓</span>Entregables cada semana con Scrum</li>
+        <li><span aria-hidden="true">✓</span>Bajo costo y alcance claro</li>
+        <li><span aria-hidden="true">✓</span>Automatiza procesos manuales</li>
+      </ul>
+      <div class="nk-product-actions">
+        <a class="button" routerLink="/desarrollo">Conocer el servicio <span aria-hidden="true">↗</span></a>
+        <a class="nk-product-login" [href]="custom.mailto">Escríbenos</a>
+      </div>
+    </article>
     @for (product of products; track product.id) {
       <app-product-card [product]="product" />
     }
@@ -69,6 +93,17 @@
     <h2>¿Cuál es para ti?</h2>
   </div>
   <div class="nk-compare-grid">
+    <article class="nk-compare-card nk-compare-card--custom">
+      <h3>¿Ninguno encaja?</h3>
+      <p>Si tu operación no cabe en un producto, la construimos contigo.</p>
+      <ul>
+        <li><span>✓</span> Webapps y aplicaciones a la medida.</li>
+        <li><span>✓</span> Automatización de procesos manuales.</li>
+        <li><span>✓</span> Entregables semanales con Scrum.</li>
+        <li><span>✓</span> Bajo costo y acompañamiento cercano.</li>
+      </ul>
+      <a class="text-link" routerLink="/desarrollo">Conocer el servicio <span>↗</span></a>
+    </article>
     <article class="nk-compare-card nk-compare-card--inventory">
       <h3>Inventory</h3>
       <p>Si vendes productos físicos y el cliente pasa a caja.</p>
@@ -122,6 +157,24 @@
   </div>
 </section>
 
+<section id="nosotros" class="nk-mission section-shell">
+  <div class="nk-section-heading">
+    <p class="eyebrow">NOSOTROS</p>
+    <h2>Tecnología accesible para negocios que quieren crecer.</h2>
+    <p>Nemkit nace para que digitalizar un negocio pequeño no dependa de un gran presupuesto.</p>
+  </div>
+  <div class="nk-mv-grid">
+    <article class="nk-mv-card">
+      <span>Misión</span>
+      <p>{{ custom.mission }}</p>
+    </article>
+    <article class="nk-mv-card">
+      <span>Visión</span>
+      <p>{{ custom.vision }}</p>
+    </article>
+  </div>
+</section>
+
 <section class="nk-steps section-shell">
   <div class="nk-section-heading">
     <p class="eyebrow">CÓMO EMPEZAR</p>
@@ -152,11 +205,12 @@
 <section class="nk-final-cta section-shell">
   <div>
     <p class="eyebrow">TU SIGUIENTE PASO</p>
-    <h2>Elige el producto para tu negocio.</h2>
-    <p>Cada app tiene su propio registro, su propio flujo y su propio equipo.</p>
+    <h2>Elige un producto o construyamos el tuyo.</h2>
+    <p>Cada app tiene su propio registro; el desarrollo a la medida empieza con una conversación.</p>
   </div>
   <div class="nk-final-actions">
-    <a class="button" [href]="inventory.registerUrl">Crear cuenta Inventory <span>↗</span></a>
+    <a class="button" [href]="custom.mailto">Hablemos de tu proyecto <span>↗</span></a>
+    <a class="button button--light" [href]="inventory.registerUrl">Crear cuenta Inventory <span>↗</span></a>
     <a class="button button--light" [href]="restaurant.registerUrl">Crear cuenta Restaurant <span>↗</span></a>
     <a class="button button--light" [href]="gym.registerUrl">Crear cuenta Gym <span>↗</span></a>
   </div>

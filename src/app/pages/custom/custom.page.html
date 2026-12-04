@@ -1,0 +1,140 @@
+<div class="nk-page nk-page--custom">
+  <section class="nk-hero section-shell">
+    <div class="nk-hero-copy">
+      <p class="eyebrow"><span></span> {{ custom.eyebrow }}</p>
+      <h1>{{ custom.tagline }}</h1>
+      <p class="nk-hero-description">{{ custom.description }}</p>
+
+      <ul class="nk-hero-bullets">
+        @for (bullet of custom.bullets; track bullet) {
+          <li><span aria-hidden="true">✓</span>{{ bullet }}</li>
+        }
+      </ul>
+
+      <div class="nk-hero-actions">
+        <a class="button" [href]="custom.mailto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/" fragment="productos">Ver productos</a>
+      </div>
+
+      <p class="nk-hero-note">Escríbenos a {{ custom.email }} · respuesta en horario laboral</p>
+    </div>
+
+    <aside class="nk-custom-contact" aria-labelledby="custom-contact-title">
+      <span class="nk-custom-contact__mark" aria-hidden="true">⌘</span>
+      <p class="eyebrow">CONTACTO DIRECTO</p>
+      <h2 id="custom-contact-title">Cuéntanos qué proceso quieres automatizar.</h2>
+      <p>Sin formularios largos: un correo con tu idea es suficiente para empezar.</p>
+      <a class="button" [href]="custom.mailto">{{ custom.email }} <span aria-hidden="true">↗</span></a>
+      <small>Atendemos micro, pequeñas y medianas empresas.</small>
+    </aside>
+  </section>
+
+  <section class="nk-audience section-shell">
+    <p class="eyebrow">PARA QUIÉN</p>
+    <div class="nk-audience-list">
+      <span>Tiendas y locales</span>
+      <span>Restaurantes</span>
+      <span>Gimnasios</span>
+      <span>Servicios profesionales</span>
+      <span>Talleres</span>
+      <span>Emprendimientos</span>
+      <span>Equipos pequeños</span>
+    </div>
+  </section>
+
+  <section class="nk-section section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">CÓMO TRABAJAMOS</p>
+      <h2>Agentes, sprints y entregas que puedes ver.</h2>
+      <p>
+        Combinamos agentes de desarrollo con revisión humana. No entregamos una
+        caja negra: cada semana ves el avance, lo pruebas y decides el siguiente paso.
+      </p>
+    </div>
+    <div class="nk-feature-grid">
+      @for (benefit of custom.benefits; track benefit.title) {
+        <article class="nk-feature-card">
+          <span class="nk-feature-icon" aria-hidden="true">{{ benefit.icon }}</span>
+          <h3>{{ benefit.title }}</h3>
+          <p>{{ benefit.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="nk-section section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">QUÉ PODEMOS CONSTRUIR</p>
+      <h2>Automatiza lo repetitivo y libera tiempo para crecer.</h2>
+    </div>
+    <div class="nk-use-grid">
+      @for (useCase of custom.useCases; track useCase) {
+        <article class="nk-use-card">
+          <span aria-hidden="true">↗</span>
+          <p>{{ useCase }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="nk-flow section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">PROCESO</p>
+      <h2>De la idea al primer entregable.</h2>
+    </div>
+    <div class="nk-flow-grid">
+      @for (step of custom.steps; track step.index) {
+        <article class="nk-flow-step">
+          <span>{{ step.index }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="nosotros" class="nk-mission section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">NOSOTROS</p>
+      <h2>Tecnología accesible para negocios que quieren crecer.</h2>
+      <p>Nemkit nace para que digitalizar un negocio pequeño no dependa de un gran presupuesto.</p>
+    </div>
+    <div class="nk-mv-grid">
+      <article class="nk-mv-card">
+        <span>Misión</span>
+        <p>{{ custom.mission }}</p>
+      </article>
+      <article class="nk-mv-card">
+        <span>Visión</span>
+        <p>{{ custom.vision }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="nk-faq section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+      <h2>Antes de escribirnos.</h2>
+    </div>
+    <div class="nk-faq-list">
+      @for (item of custom.faq; track item.question) {
+        <details>
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </section>
+
+  <section class="nk-final-cta section-shell">
+    <div>
+      <p class="eyebrow">TU SIGUIENTE PASO</p>
+      <h2>Cuéntanos qué quieres automatizar.</h2>
+      <p>Un correo con el proceso actual y el resultado que buscas es suficiente para empezar.</p>
+    </div>
+    <div class="nk-final-actions">
+      <a class="button" [href]="custom.mailto">Escribir a {{ custom.email }} <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/">Volver al portal</a>
+    </div>
+  </section>
+</div>

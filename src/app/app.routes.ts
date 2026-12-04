@@ -3,9 +3,15 @@ import { Routes } from "@angular/router";
 export const routes: Routes = [
   {
     path: "",
-    title: "Nemkit — Inventory, Restaurant y Gym para tu negocio",
+    title: "Nemkit — Productos y desarrollo de software para tu negocio",
     loadComponent: () =>
       import("./pages/home/home.page").then((module) => module.HomePageComponent),
+  },
+  {
+    path: "desarrollo",
+    title: "Desarrollo a la medida — Nemkit",
+    loadComponent: () =>
+      import("./pages/custom/custom.page").then((module) => module.CustomPageComponent),
   },
   {
     path: "inventory",
