@@ -77,6 +77,23 @@
     </div>
   </section>
 
+  <section class="nk-section section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">{{ custom.pricing.eyebrow }}</p>
+      <h2>{{ custom.pricing.title }}</h2>
+      <p>{{ custom.pricing.description }}</p>
+    </div>
+    <div class="nk-feature-grid">
+      @for (item of custom.pricing.items; track item.title) {
+        <article class="nk-feature-card">
+          <span class="nk-feature-icon" aria-hidden="true">{{ item.icon }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
   <section class="nk-flow section-shell">
     <div class="nk-section-heading">
       <p class="eyebrow">PROCESO</p>

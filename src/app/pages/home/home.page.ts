@@ -1,9 +1,33 @@
-import { Component } from "@angular/core";
+import { Component, computed, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { CUSTOM_DEVELOPMENT } from "../../content/custom";
-import { GYM, HOME_FAQ, INVENTORY, PLATFORM_FEATURES, PRODUCTS, RESTAURANT } from "../../content/products";
+import {
+  GYM,
+  HOME_FAQ,
+  INVENTORY,
+  PAID_PLAN,
+  PAID_PLAN_NOTIFY,
+  PLATFORM_FEATURES,
+  PRODUCTS,
+  RESTAURANT,
+  type ProductId,
+  type ProductScreenshot,
+} from "../../content/products";
 import { ProductCardComponent } from "../../shared/product-card/product-card.component";
 import { ProductVisualComponent } from "../../shared/product-visual/product-visual.component";
+
+interface HeroVisual {
+  id: ProductId;
+  tab: string;
+  label: string;
+  kind: ProductScreenshot["kind"];
+}
+
+const HERO_VISUALS: HeroVisual[] = [
+  { id: "inventory", tab: "Inventory", label: "INVENTORY · CAJA Y STOCK", kind: "dashboard" },
+  { id: "restaurant", tab: "Restaurant", label: "RESTAURANT · COCINA", kind: "kitchen" },
+  { id: "gym", tab: "Gym", label: "GYM · MEMBRESÍAS Y ASISTENCIA", kind: "gym-dashboard" },
+];
 
 @Component({
   selector: "app-home-page",
@@ -19,4 +43,12 @@ export class HomePageComponent {
   readonly products = PRODUCTS;
   readonly platformFeatures = PLATFORM_FEATURES;
   readonly faq = HOME_FAQ;
+  readonly paidPlan = PAID_PLAN;
+  readonly paidNotify = PAID_PLAN_NOTIFY;
+
+  readonly heroVisuals = HERO_VISUALS;
+  readonly activeVisualId = signal<ProductId>("inventory");
+  readonly activeVisual = computed(
+    () => HERO_VISUALS.find((item) => item.id === this.activeVisualId()) ?? HERO_VISUALS[0],
+  );
 }

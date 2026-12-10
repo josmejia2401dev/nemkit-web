@@ -1,4 +1,5 @@
 import { environment } from "../../environments/environment";
+import { contactMailto } from "./contact";
 
 export type ProductId = "inventory" | "restaurant" | "gym";
 
@@ -30,6 +31,30 @@ export interface ProductFaq {
   answer: string;
 }
 
+export interface PlanCta {
+  label: string;
+  href?: string;
+}
+
+export interface PlanNotify {
+  label: string;
+  href: string;
+}
+
+export interface ProductPlan {
+  id: "gratuito" | "basico";
+  name: string;
+  price: string;
+  period: string;
+  tagline: string;
+  badge?: string;
+  limits: string[];
+  note: string;
+  highlight?: boolean;
+  cta: PlanCta;
+  notify?: PlanNotify;
+}
+
 export interface ProductContent {
   id: ProductId;
   name: string;
@@ -47,12 +72,7 @@ export interface ProductContent {
   flow: FlowStep[];
   roles: ProductRole[];
   screenshots: ProductScreenshot[];
-  plan: {
-    name: string;
-    price: string;
-    limits: string[];
-    note: string;
-  };
+  plans: ProductPlan[];
   faq: ProductFaq[];
 }
 
@@ -61,6 +81,75 @@ const trim = (url: string): string => url.replace(/\/$/, "");
 const inventoryApp = trim(environment.inventoryAppUrl);
 const restaurantApp = trim(environment.restaurantAppUrl);
 const gymApp = trim(environment.gymAppUrl);
+
+const inventoryRegister = `${inventoryApp}/register`;
+const restaurantRegister = `${restaurantApp}/register`;
+const gymRegister = `${gymApp}/register`;
+
+/**
+ * Plan pago del portal.
+ *
+ * `available: false` lo publica como "Próximamente": la tarjeta muestra precio
+ * y beneficios, pero no hay compra ni cobro. Cuando el cobro exista, basta con
+ * cambiar `available` a `true`: el CTA y la etiqueta se ajustan solos.
+ */
+export const PAID_PLAN = {
+  id: "basico",
+  name: "Básico",
+  price: "$6.500",
+  period: "COP / mes",
+  available: false,
+  tagline: "Misma app, servidores dedicados y más velocidad.",
+  benefits: [
+    "Servidores dedicados: más fluidez y disponibilidad",
+    "El doble de límites que el plan gratuito",
+    "Soporte prioritario y acompañamiento en la configuración",
+    "Las mismas funciones del plan gratuito",
+  ],
+  note: "Precio por producto: cada uno se paga por separado. Pago mensual, sin permanencia.",
+  subject: "Quiero el plan Básico de Nemkit",
+  notifySubject: "Avísame cuando el plan Básico esté disponible",
+} as const;
+
+export const PAID_PLAN_NOTIFY = {
+  label: "Avísame cuando esté disponible",
+  href: contactMailto(PAID_PLAN.notifySubject),
+};
+
+const freePlan = (limits: string[], note: string, registerUrl: string): ProductPlan => ({
+  id: "gratuito",
+  name: "Gratuito",
+  price: "$0",
+  period: "para siempre",
+  tagline: "Lo esencial para empezar a operar hoy.",
+  limits,
+  note,
+  cta: { label: "Empezar gratis", href: registerUrl },
+});
+
+const paidPlan = (productName: string, limits: string[]): ProductPlan => ({
+  id: "basico",
+  name: PAID_PLAN.name,
+  price: PAID_PLAN.price,
+  period: PAID_PLAN.period,
+  tagline: PAID_PLAN.tagline,
+  badge: PAID_PLAN.available ? "Más velocidad" : "Próximamente",
+  limits: [...limits, ...PAID_PLAN.benefits],
+  note: PAID_PLAN.note,
+  highlight: true,
+  cta: PAID_PLAN.available
+    ? {
+        label: "Solicitar plan Básico",
+        href: contactMailto(`${PAID_PLAN.subject} · ${productName}`),
+      }
+    : { label: "Solicitar plan Básico" },
+  notify: PAID_PLAN.available
+    ? undefined
+    : {
+        label: "Avísame cuando esté disponible",
+        href: contactMailto(PAID_PLAN.notifySubject),
+      },
+});
 
 export const INVENTORY: ProductContent = {
   id: "inventory",
@@ -73,7 +162,7 @@ export const INVENTORY: ProductContent = {
   accent: "inventory",
   appUrl: inventoryApp,
   loginUrl: `${inventoryApp}/login`,
-  registerUrl: `${inventoryApp}/register`,
+  registerUrl: inventoryRegister,
   heroBullets: [
     "Ventas de mostrador con cliente opcional",
     "Stock, compras, proveedores y movimientos",
@@ -159,12 +248,14 @@ export const INVENTORY: ProductContent = {
     { kind: "layaways", title: "Plan separe", caption: "Abonos, saldo y entrega inmediata con 0 %." },
     { kind: "deliveries", title: "Domicilios", caption: "Courier, estado y evidencia de entrega." },
   ],
-  plan: {
-    name: "Gratuito",
-    price: "$0",
-    limits: ["15 empleados", "100 productos", "300 contactos"],
-    note: "Sin tarjeta. Empieza con lo básico y crece cuando lo necesites.",
-  },
+  plans: [
+    freePlan(
+      ["15 empleados", "70 productos", "100 contactos"],
+      "Sin tarjeta. Empieza con lo básico y crece cuando lo necesites.",
+      inventoryRegister,
+    ),
+    paidPlan("Inventory", ["30 empleados", "140 productos", "200 contactos"]),
+  ],
   faq: [
     {
       question: "¿Necesito registrar un cliente en cada venta?",
@@ -196,7 +287,7 @@ export const RESTAURANT: ProductContent = {
   accent: "restaurant",
   appUrl: restaurantApp,
   loginUrl: `${restaurantApp}/login`,
-  registerUrl: `${restaurantApp}/register`,
+  registerUrl: restaurantRegister,
   heroBullets: [
     "Mesas y comandas",
     "Cocina: pendiente, preparando y listo",
@@ -285,12 +376,14 @@ export const RESTAURANT: ProductContent = {
     { kind: "order", title: "Comanda", caption: "Ítems, notas, responsable y estado de cobro." },
     { kind: "deliveries", title: "Domicilios", caption: "Cocina lista y reparto en camino." },
   ],
-  plan: {
-    name: "Gratuito",
-    price: "$0",
-    limits: ["30 empleados", "300 productos", "1.000 contactos"],
-    note: "Sin tarjeta. Ideal para empezar a ordenar mesas, cocina y pedidos.",
-  },
+  plans: [
+    freePlan(
+      ["15 empleados", "70 productos", "100 contactos"],
+      "Sin tarjeta. Ideal para empezar a ordenar mesas, cocina y pedidos.",
+      restaurantRegister,
+    ),
+    paidPlan("Restaurant", ["30 empleados", "140 productos", "200 contactos"]),
+  ],
   faq: [
     {
       question: "¿Restaurant incluye cocina?",
@@ -323,7 +416,7 @@ export const GYM: ProductContent = {
   accent: "gym",
   appUrl: gymApp,
   loginUrl: `${gymApp}/login`,
-  registerUrl: `${gymApp}/register`,
+  registerUrl: gymRegister,
   heroBullets: [
     "Clientes y membresías con vencimiento automático",
     "Pagos, ingresos y gastos del mes",
@@ -406,12 +499,14 @@ export const GYM: ProductContent = {
     { kind: "gym-attendance", title: "Asistencia", caption: "Búsqueda rápida y registro de ingreso." },
     { kind: "gym-payments", title: "Ingresos", caption: "Pagos que crean o renuevan membresías." },
   ],
-  plan: {
-    name: "Gratuito",
-    price: "$0",
-    limits: ["1.000 clientes", "100 planes", "Asistencia y pagos sin límite"],
-    note: "Sin tarjeta. Empieza con tu comunidad y crece cuando lo necesites.",
-  },
+  plans: [
+    freePlan(
+      ["200 clientes", "10 planes", "Asistencia y pagos sin límite"],
+      "Sin tarjeta. Empieza con tu comunidad y crece cuando lo necesites.",
+      gymRegister,
+    ),
+    paidPlan("Gym", ["400 clientes", "20 planes", "Asistencia y pagos sin límite"]),
+  ],
   faq: [
     {
       question: "¿Gym maneja clases o entrenadores?",
@@ -475,5 +570,15 @@ export const HOME_FAQ = [
   {
     question: "¿Puedo tener más de un producto?",
     answer: "Sí, pero son productos y cuentas independientes. Cada uno tiene su propio registro y su propia operación.",
+  },
+  {
+    question: "¿Qué cambia con el plan Básico?",
+    answer:
+      "Las funciones son las mismas. El plan Básico corre en servidores dedicados, amplía los límites y suma soporte prioritario. Cada producto se paga por separado y todavía no está disponible: llega próximamente.",
+  },
+  {
+    question: "¿Puedo subir de plan después?",
+    answer:
+      "Sí. Empiezas gratis y, cuando el plan Básico esté disponible, lo activas sobre la misma cuenta: tus datos y tu operación se mantienen.",
   },
 ];

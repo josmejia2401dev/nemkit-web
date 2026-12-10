@@ -65,6 +65,9 @@ Netlify sigue funcionando con `netlify.toml` mientras se completa la migración.
 - `src/app/app.routes.ts`: rutas del portal.
 - `src/app/content/products.ts`: contenido de Inventory, Restaurant y Gym.
 - `src/app/content/custom.ts`: contenido del servicio de desarrollo a la medida.
+- `src/app/content/contact.ts`: correo de contacto y helper `mailto` compartido.
+  El plan pago vive en `PAID_PLAN` (`products.ts`); con `available: false` se
+  publica como "Próximamente", sin compra ni cobro.
 - `src/app/pages/`: home, desarrollo, Inventory, Restaurant y Gym.
 - `src/app/shared/`: header, footer, tarjetas, visuales y página de producto.
 - `src/styles.css`: sistema visual y estilos del portal.

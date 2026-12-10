@@ -100,20 +100,39 @@
     </div>
   </section>
 
-  <section class="nk-plan section-shell">
-    <div class="nk-plan-card">
-      <div>
-        <p class="eyebrow">PLAN</p>
-        <h2>{{ product.plan.name }}</h2>
-        <p class="nk-plan-price">{{ product.plan.price }}</p>
-        <p class="nk-plan-note">{{ product.plan.note }}</p>
-      </div>
-      <ul>
-        @for (limit of product.plan.limits; track limit) {
-          <li><span aria-hidden="true">✓</span>{{ limit }}</li>
-        }
-      </ul>
-      <a class="button" [href]="product.registerUrl">Empezar gratis <span aria-hidden="true">↗</span></a>
+  <section id="planes" class="nk-plan section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">PLANES</p>
+      <h2>Empieza gratis. Sube a Básico cuando necesites velocidad.</h2>
+      <p>Las mismas funciones en los dos planes. Cambian la infraestructura, los límites y el soporte.</p>
+    </div>
+    <div class="nk-plans-grid">
+      @for (plan of product.plans; track plan.id) {
+        <article class="nk-plan-card" [class.nk-plan-card--featured]="plan.highlight">
+          @if (plan.badge) {
+            <span class="nk-plan-badge">{{ plan.badge }}</span>
+          }
+          <div>
+            <h3>{{ plan.name }}</h3>
+            <p class="nk-plan-price">{{ plan.price }} <small>{{ plan.period }}</small></p>
+            <p class="nk-plan-note">{{ plan.tagline }}</p>
+          </div>
+          <ul>
+            @for (limit of plan.limits; track limit) {
+              <li><span aria-hidden="true">✓</span>{{ limit }}</li>
+            }
+          </ul>
+          @if (plan.cta.href) {
+            <a class="button" [href]="plan.cta.href">{{ plan.cta.label }} <span aria-hidden="true">↗</span></a>
+          } @else {
+            <button class="button" type="button" disabled>{{ plan.cta.label }}</button>
+          }
+          @if (plan.notify) {
+            <a class="text-link nk-plan-notify" [href]="plan.notify.href">{{ plan.notify.label }}</a>
+          }
+          <p class="nk-plan-detail">{{ plan.note }}</p>
+        </article>
+      }
     </div>
   </section>
 

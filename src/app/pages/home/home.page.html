@@ -9,31 +9,38 @@
     </p>
     <div class="nk-home-actions">
       <a class="button" routerLink="/desarrollo">Desarrollo a la medida <span aria-hidden="true">↗</span></a>
-      <a class="text-link" routerLink="/inventory">Ver Inventory <span aria-hidden="true">↗</span></a>
-      <a class="text-link" routerLink="/restaurant">Ver Restaurant <span aria-hidden="true">↗</span></a>
-      <a class="text-link" routerLink="/gym">Ver Gym <span aria-hidden="true">↗</span></a>
+      <div class="nk-home-links">
+        <a class="text-link" routerLink="/inventory">Inventory <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/restaurant">Restaurant <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/gym">Gym <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="nk-home-proof">
       <span>✓</span> Sin tarjeta
       <i></i>
-      <span>✓</span> Plan gratuito
+      <span>✓</span> Gratis para empezar
       <i></i>
-      <span>✓</span> Listo para operar
+      <span>✓</span> Básico próximamente
     </div>
   </div>
 
   <div class="nk-home-visual">
+    <div class="nk-visual-tabs" [class]="'nk-visual-tabs--' + activeVisualId()" role="group" aria-label="Vista previa de los productos">
+      @for (item of heroVisuals; track item.id) {
+        <button
+          type="button"
+          class="nk-visual-tab"
+          [class.is-active]="item.id === activeVisualId()"
+          [attr.aria-pressed]="item.id === activeVisualId()"
+          (click)="activeVisualId.set(item.id)"
+        >
+          {{ item.tab }}
+        </button>
+      }
+    </div>
     <div class="nk-home-visual-item">
-      <span class="nk-visual-label">INVENTORY · CAJA Y STOCK</span>
-      <app-product-visual kind="dashboard" productId="inventory" />
-    </div>
-    <div class="nk-home-visual-item nk-home-visual-item--restaurant">
-      <span class="nk-visual-label">RESTAURANT · COCINA</span>
-      <app-product-visual kind="kitchen" productId="restaurant" />
-    </div>
-    <div class="nk-home-visual-item nk-home-visual-item--gym">
-      <span class="nk-visual-label">GYM · MEMBRESÍAS Y ASISTENCIA</span>
-      <app-product-visual kind="gym-dashboard" productId="gym" />
+      <span class="nk-visual-label">{{ activeVisual().label }}</span>
+      <app-product-visual [kind]="activeVisual().kind" [productId]="activeVisual().id" />
     </div>
   </div>
 </section>
@@ -154,6 +161,51 @@
         <p>{{ feature.description }}</p>
       </article>
     }
+  </div>
+</section>
+
+<section id="planes" class="nk-plans section-shell">
+  <div class="nk-section-heading">
+    <p class="eyebrow">PLANES</p>
+    <h2>Gratis para empezar. Básico cuando necesitas más velocidad.</h2>
+    <p>Las funciones son las mismas en los tres productos. El plan Básico añade servidores dedicados, el doble de límites y soporte prioritario.</p>
+  </div>
+  <div class="nk-plans-grid">
+    <article class="nk-plan-card">
+      <div>
+        <h3>Gratuito</h3>
+        <p class="nk-plan-price">$0 <small>para siempre</small></p>
+        <p class="nk-plan-note">Lo esencial para operar desde el primer día, sin tarjeta.</p>
+      </div>
+      <ul>
+        @for (product of products; track product.id) {
+          <li>
+            <span aria-hidden="true">✓</span>
+            {{ product.name.split(" ")[1] }}: {{ product.plans[0].limits.join(" · ") }}
+          </li>
+        }
+        <li><span aria-hidden="true">✓</span>Una cuenta por producto</li>
+      </ul>
+      <a class="text-link" routerLink="/" fragment="productos">Conoce los productos <span aria-hidden="true">↗</span></a>
+      <p class="nk-plan-detail">Cada producto se registra y opera por separado, con sus propios datos y permisos.</p>
+    </article>
+
+    <article class="nk-plan-card nk-plan-card--featured">
+      <span class="nk-plan-badge">{{ paidPlan.available ? "Más velocidad" : "Próximamente" }}</span>
+      <div>
+        <h3>{{ paidPlan.name }}</h3>
+        <p class="nk-plan-price">{{ paidPlan.price }} <small>{{ paidPlan.period }}</small></p>
+        <p class="nk-plan-note">{{ paidPlan.tagline }}</p>
+      </div>
+      <ul>
+        @for (benefit of paidPlan.benefits; track benefit) {
+          <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
+        }
+      </ul>
+      <button class="button" type="button" disabled>Solicitar plan Básico</button>
+      <a class="text-link nk-plan-notify" [href]="paidNotify.href">{{ paidNotify.label }}</a>
+      <p class="nk-plan-detail">{{ paidPlan.note }}</p>
+    </article>
   </div>
 </section>
 
