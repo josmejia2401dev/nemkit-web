@@ -68,7 +68,7 @@
 }
 
 .pv-brand small {
-  color: var(--label, #7d8a82);
+  color: var(--label);
   font-family: var(--font-mono, monospace);
   font-size: 8px;
   letter-spacing: 1.4px;
@@ -112,7 +112,7 @@
 }
 
 .pv-heading small {
-  color: var(--label, #7d8a82);
+  color: var(--label);
   font-family: var(--font-mono, monospace);
   font-size: 8px;
   letter-spacing: 1.2px;
@@ -149,7 +149,7 @@
 
 .pv-metric span,
 .pv-metric small {
-  color: var(--label, #7d8a82);
+  color: var(--label);
   font-family: var(--font-mono, monospace);
   font-size: 7.5px;
   letter-spacing: 0.6px;
@@ -188,7 +188,7 @@
 }
 
 .pv-list-head small {
-  color: var(--label, #7d8a82);
+  color: var(--label);
   font-family: var(--font-mono, monospace);
   font-size: 8px;
 }
@@ -206,7 +206,7 @@
   height: 7px;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: var(--label, #7d8a82);
+  background: var(--label);
 }
 
 .pv-dot--ok { background: var(--pv-accent); box-shadow: 0 0 10px var(--pv-accent); }
@@ -232,7 +232,7 @@
 
 .pv-row-copy small {
   overflow: hidden;
-  color: var(--label, #7d8a82);
+  color: var(--label);
   font-family: var(--font-mono, monospace);
   font-size: 7.5px;
   text-overflow: ellipsis;

@@ -58,3 +58,7 @@
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
+
+.nk-page--custom .text-link {
+  min-height: 44px;
+}

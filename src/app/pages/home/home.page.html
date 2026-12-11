@@ -39,7 +39,7 @@
       }
     </div>
     <div class="nk-home-visual-item">
-      <span class="nk-visual-label">{{ activeVisual().label }}</span>
+      <span class="nk-visual-label" role="status" aria-live="polite">{{ activeVisual().label }}</span>
       <app-product-visual [kind]="activeVisual().kind" [productId]="activeVisual().id" />
     </div>
   </div>
@@ -58,10 +58,10 @@
   </div>
 </section>
 
-<section id="productos" class="nk-section section-shell">
+<section id="productos" class="nk-section section-shell" aria-labelledby="productos-titulo">
   <div class="nk-section-heading">
     <p class="eyebrow">PRODUCTOS Y SERVICIOS</p>
-    <h2>¿Qué necesita tu negocio hoy?</h2>
+    <h2 id="productos-titulo">¿Qué necesita tu negocio hoy?</h2>
     <p>Elige un producto o construyamos el software que tu operación necesita.</p>
   </div>
   <div class="nk-products-grid">
@@ -94,10 +94,10 @@
   </div>
 </section>
 
-<section class="nk-compare section-shell">
+<section id="comparativa" class="nk-compare section-shell" aria-labelledby="comparativa-titulo">
   <div class="nk-section-heading">
     <p class="eyebrow">COMPARATIVA RÁPIDA</p>
-    <h2>¿Cuál es para ti?</h2>
+    <h2 id="comparativa-titulo">¿Cuál es para ti?</h2>
   </div>
   <div class="nk-compare-grid">
     <article class="nk-compare-card nk-compare-card--custom">
@@ -164,10 +164,10 @@
   </div>
 </section>
 
-<section id="planes" class="nk-plans section-shell">
+<section id="planes" class="nk-plans section-shell" aria-labelledby="planes-titulo">
   <div class="nk-section-heading">
     <p class="eyebrow">PLANES</p>
-    <h2>Gratis para empezar. Básico cuando necesitas más velocidad.</h2>
+    <h2 id="planes-titulo">Gratis para empezar. Básico cuando necesitas más velocidad.</h2>
     <p>Las funciones son las mismas en los tres productos. El plan Básico añade servidores dedicados, el doble de límites y soporte prioritario.</p>
   </div>
   <div class="nk-plans-grid">
@@ -186,6 +186,7 @@
         }
         <li><span aria-hidden="true">✓</span>Una cuenta por producto</li>
       </ul>
+      <a class="button" routerLink="/" fragment="empezar">Empezar gratis <span aria-hidden="true">↗</span></a>
       <a class="text-link" routerLink="/" fragment="productos">Conoce los productos <span aria-hidden="true">↗</span></a>
       <p class="nk-plan-detail">Cada producto se registra y opera por separado, con sus propios datos y permisos.</p>
     </article>
@@ -254,7 +255,7 @@
   </div>
 </section>
 
-<section class="nk-final-cta section-shell">
+<section id="empezar" class="nk-final-cta section-shell">
   <div>
     <p class="eyebrow">TU SIGUIENTE PASO</p>
     <h2>Elige un producto o construyamos el tuyo.</h2>

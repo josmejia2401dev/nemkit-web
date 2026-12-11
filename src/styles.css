@@ -28,6 +28,7 @@
   --ink: var(--nk-text);
   --ink-soft: #DCE5DF;
   --muted: var(--nk-muted);
+  --label: var(--nk-muted);
   --teal: var(--nk-neon);
   --mist: var(--nk-line);
   --clay: var(--nk-neon);
@@ -108,7 +109,7 @@ button { font: inherit; }
   backdrop-filter: blur(18px) saturate(120%);
 }
 
-.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.brand { display: inline-flex; min-height: 44px; align-items: center; gap: 11px; text-decoration: none; }
 .brand-mark {
   display: grid;
   width: 38px;
@@ -144,6 +145,9 @@ button { font: inherit; }
 
 .main-nav { display: flex; align-items: center; gap: 30px; }
 .main-nav > a:not(.button) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: #B4C0B8;
   font-size: 13px;
   font-weight: 500;
@@ -151,7 +155,7 @@ button { font: inherit; }
   transition: color .18s;
 }
 .main-nav > a:not(.button):hover, .footer-login:hover { color: var(--nk-neon-text); }
-.main-nav .nav-login { margin-left: 12px; color: #E4EBE6; }
+.main-nav .nav-login { display: inline-flex; min-height: 44px; align-items: center; margin-left: 12px; color: #E4EBE6; }
 .p-tag.nav-badge {
   display: inline-flex;
   margin-left: 6px;
@@ -841,6 +845,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 .nav-dropdown summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   list-style: none;
   cursor: pointer;
 }
@@ -864,6 +871,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 .nav-dropdown-menu a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   padding: 10px 12px;
   border-radius: 8px;
   color: var(--ink-soft);
@@ -976,13 +986,17 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 .nk-visual-tab {
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
   border: 0;
   border-radius: 99px;
   color: var(--label);
   background: transparent;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   cursor: pointer;
@@ -1094,9 +1108,15 @@ h1, h2, h3 { font-family: var(--font-display); }
   gap: 20px;
 }
 
+/* El host del componente es el ítem de la cuadrícula: el artículo debe llenarlo. */
+app-product-card {
+  display: flex;
+}
+
 .nk-product-card {
   display: flex;
   min-width: 0;
+  flex: 1;
   flex-direction: column;
   padding: 26px;
   border: 1px solid var(--line);
@@ -1145,13 +1165,13 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 .nk-product-status {
-  padding: 5px 9px;
+  padding: 5px 10px;
   border: 1px solid color-mix(in srgb, var(--nk-accent) 40%, transparent);
   border-radius: 999px;
   color: var(--nk-accent);
   background: var(--nk-accent-soft);
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -1204,13 +1224,14 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .nk-product-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   margin-top: auto;
 }
 
 .nk-product-card .button {
+  width: 100%;
   border-color: var(--nk-accent-strong);
   background: var(--nk-accent-strong);
   box-shadow: 0 0 30px var(--nk-accent-soft);
@@ -1222,11 +1243,19 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 .nk-product-login {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--muted);
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.nk-compare-card .text-link {
+  min-height: 44px;
+  align-items: center;
 }
 
 .nk-product-login:hover {
@@ -1795,6 +1824,11 @@ h1, h2, h3 { font-family: var(--font-display); }
   width: 100%;
 }
 
+.nk-plan-card .text-link {
+  min-height: 44px;
+  padding: 10px 0;
+}
+
 .nk-plan-card .button[disabled] {
   border-color: var(--line-strong);
   color: var(--muted);
@@ -1959,6 +1993,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 .footer-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 9px;

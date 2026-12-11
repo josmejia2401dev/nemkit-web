@@ -8,10 +8,18 @@
   </div>
   <p class="legal-summary">{{ document_.summary }}</p>
   <div class="legal-switch">
-    <a routerLink="/legal/terminos" [class.is-active]="document_.slug === 'terminos'">
+    <a
+      routerLink="/legal/terminos"
+      [class.is-active]="document_.slug === 'terminos'"
+      [attr.aria-current]="document_.slug === 'terminos' ? 'page' : null"
+    >
       Términos y Condiciones
     </a>
-    <a routerLink="/legal/privacidad" [class.is-active]="document_.slug === 'privacidad'">
+    <a
+      routerLink="/legal/privacidad"
+      [class.is-active]="document_.slug === 'privacidad'"
+      [attr.aria-current]="document_.slug === 'privacidad' ? 'page' : null"
+    >
       Política de Datos
     </a>
   </div>
@@ -29,7 +37,9 @@
     <p class="legal-toc-title">Contenido</p>
     <ol>
       @for (section of document_.sections; track section.id) {
-        <li><a [href]="'#' + section.id">{{ section.title }}</a></li>
+        <li>
+          <a [routerLink]="['/legal', document_.slug]" [fragment]="section.id">{{ section.title }}</a>
+        </li>
       }
     </ol>
   </nav>
