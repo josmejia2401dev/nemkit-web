@@ -5,5 +5,4 @@ coverage/
 out-tsc/
 .env
 .env.*
-!.env.example
 npm-debug.log*
