@@ -250,16 +250,20 @@ export const INVENTORY: ProductContent = {
   ],
   plans: [
     freePlan(
-      ["15 empleados", "70 productos", "100 contactos"],
+      ["15 empleados", "70 productos", "100 contactos", "1 foto por producto", "20 productos con fotos"],
       "Sin tarjeta. Empieza con lo básico y crece cuando lo necesites.",
       inventoryRegister,
     ),
-    paidPlan("Inventory", ["30 empleados", "140 productos", "200 contactos"]),
+    paidPlan("Inventory", ["30 empleados", "140 productos", "200 contactos", "3 fotos por producto", "49 productos con fotos"]),
   ],
   faq: [
     {
       question: "¿Necesito registrar un cliente en cada venta?",
       answer: "No. En mostrador el cliente es opcional. Para domicilios y plan separe sí se solicita para tener contacto y trazabilidad.",
+    },
+    {
+      question: "¿Cómo funciona el catálogo público con fotos?",
+      answer: "Cada producto puede tener 1 foto en el plan Gratuito (hasta 20 productos con fotos) o 3 fotos en el plan Básico (hasta el 35 % de tus productos: 49 con 140 productos). Las imágenes se optimizan en el navegador, pesan máximo 1 MB y se guardan en la base de datos.",
     },
     {
       question: "¿Inventory tiene cocina o preparación de pedidos?",
@@ -378,13 +382,17 @@ export const RESTAURANT: ProductContent = {
   ],
   plans: [
     freePlan(
-      ["15 empleados", "70 productos", "100 contactos"],
+      ["15 empleados", "70 productos", "100 contactos", "1 foto por producto", "20 productos con fotos"],
       "Sin tarjeta. Ideal para empezar a ordenar mesas, cocina y pedidos.",
       restaurantRegister,
     ),
-    paidPlan("Restaurant", ["30 empleados", "140 productos", "200 contactos"]),
+    paidPlan("Restaurant", ["30 empleados", "140 productos", "200 contactos", "3 fotos por producto", "49 productos con fotos"]),
   ],
   faq: [
+    {
+      question: "¿Cómo funciona el menú público con fotos?",
+      answer: "Cada producto puede tener 1 foto en el plan Gratuito (hasta 20 productos con fotos) o 3 fotos en el plan Básico (hasta el 35 % de tus productos: 49 con 140 productos). Las imágenes se optimizan en el navegador, pesan máximo 1 MB y se guardan en la base de datos; además puedes compartir el menú o un producto.",
+    },
     {
       question: "¿Restaurant incluye cocina?",
       answer: "Sí. La cocina es el centro del flujo: recibe comandas y avanza pendiente, preparando y listo.",
