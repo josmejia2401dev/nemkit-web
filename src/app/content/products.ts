@@ -42,13 +42,14 @@ export interface PlanNotify {
 }
 
 export interface ProductPlan {
-  id: "gratuito" | "basico";
+  id: "gratuito" | "basico" | "avanzado";
   name: string;
   price: string;
   period: string;
   tagline: string;
   badge?: string;
   limits: string[];
+  benefits?: string[];
   note: string;
   highlight?: boolean;
   cta: PlanCta;
@@ -87,23 +88,23 @@ const restaurantRegister = `${restaurantApp}/register`;
 const gymRegister = `${gymApp}/register`;
 
 /**
- * Plan pago del portal.
+ * Planes pagos del portal.
  *
- * `available: false` lo publica como "Próximamente": la tarjeta muestra precio
- * y beneficios, pero no hay compra ni cobro. Cuando el cobro exista, basta con
- * cambiar `available` a `true`: el CTA y la etiqueta se ajustan solos.
+ * `available: false` los publica como "Próximamente": las tarjetas muestran
+ * precio y beneficios, pero no hay compra ni cobro automático todavía.
  */
-export const PAID_PLAN = {
+export const BASIC_PLAN = {
   id: "basico",
   name: "Básico",
-  price: "$6.500",
+  price: "$3.500",
   period: "COP / mes",
   available: false,
+  badge: "Próximamente · Estamos adecuando todo",
   tagline: "Misma app, servidores dedicados y más velocidad.",
   benefits: [
     "Servidores dedicados: más fluidez y disponibilidad",
     "El doble de límites que el plan gratuito",
-    "Soporte prioritario y acompañamiento en la configuración",
+    "Soporte básico",
     "Las mismas funciones del plan gratuito",
   ],
   note: "Precio por producto: cada uno se paga por separado. Pago mensual, sin permanencia.",
@@ -111,9 +112,26 @@ export const PAID_PLAN = {
   notifySubject: "Avísame cuando el plan Básico esté disponible",
 } as const;
 
+export const ADVANCED_PLAN = {
+  id: "avanzado",
+  name: "Avanzado",
+  price: "$7.500",
+  period: "COP / mes",
+  available: false,
+  badge: "Próximamente · Estamos adecuando todo",
+  tagline: "Más acompañamiento, pide funcionalidades.",
+  benefits: [
+    "Soporte prioritario",
+    "Puedes solicitar funcionalidades o características que necesite tu negocio. * Sujeto a capacidad.",
+  ],
+  note: "Precio por producto: cada uno se paga por separado. Pago mensual, sin permanencia.",
+  subject: "Quiero el plan Avanzado de Nemkit",
+  notifySubject: "Avísame cuando el plan Avanzado esté disponible",
+} as const;
+
 export const PAID_PLAN_NOTIFY = {
   label: "Avísame cuando esté disponible",
-  href: contactMailto(PAID_PLAN.notifySubject),
+  href: contactMailto(BASIC_PLAN.notifySubject),
 };
 
 const freePlan = (limits: string[], note: string, registerUrl: string): ProductPlan => ({
@@ -121,33 +139,37 @@ const freePlan = (limits: string[], note: string, registerUrl: string): ProductP
   name: "Gratuito",
   price: "$0",
   period: "para siempre",
-  tagline: "Lo esencial para empezar a operar hoy.",
+  tagline: "Lo esencial para operar desde el primer día, sin tarjeta.",
   limits,
   note,
   cta: { label: "Empezar gratis", href: registerUrl },
 });
 
-const paidPlan = (productName: string, limits: string[]): ProductPlan => ({
-  id: "basico",
-  name: PAID_PLAN.name,
-  price: PAID_PLAN.price,
-  period: PAID_PLAN.period,
-  tagline: PAID_PLAN.tagline,
-  badge: PAID_PLAN.available ? "Más velocidad" : "Próximamente",
-  limits: [...limits, ...PAID_PLAN.benefits],
-  note: PAID_PLAN.note,
-  highlight: true,
-  cta: PAID_PLAN.available
+const paidPlan = (
+  base: typeof BASIC_PLAN | typeof ADVANCED_PLAN,
+  productName: string,
+  limits: string[],
+): ProductPlan => ({
+  id: base.id,
+  name: base.name,
+  price: base.price,
+  period: base.period,
+  tagline: base.tagline,
+  badge: base.badge,
+  limits,
+  benefits: [...base.benefits],
+  note: base.note,
+  cta: base.available
     ? {
-        label: "Solicitar plan Básico",
-        href: contactMailto(`${PAID_PLAN.subject} · ${productName}`),
+        label: `Solicitar plan ${base.name}`,
+        href: contactMailto(`${base.subject} · ${productName}`),
       }
-    : { label: "Solicitar plan Básico" },
-  notify: PAID_PLAN.available
+    : { label: `Solicitar plan ${base.name}` },
+  notify: base.available
     ? undefined
     : {
         label: "Avísame cuando esté disponible",
-        href: contactMailto(PAID_PLAN.notifySubject),
+        href: contactMailto(base.notifySubject),
       },
 });
 
@@ -250,11 +272,12 @@ export const INVENTORY: ProductContent = {
   ],
   plans: [
     freePlan(
-      ["15 empleados", "70 productos", "100 contactos", "1 foto por producto", "20 productos con fotos"],
+      ["7 empleados", "50 productos", "30 contactos", "1 foto por producto", "20 productos con fotos"],
       "Sin tarjeta. Empieza con lo básico y crece cuando lo necesites.",
       inventoryRegister,
     ),
-    paidPlan("Inventory", ["30 empleados", "140 productos", "200 contactos", "3 fotos por producto", "49 productos con fotos"]),
+    paidPlan(BASIC_PLAN, "Inventory", ["14 empleados", "100 productos", "60 contactos", "2 fotos por producto", "40 productos con fotos"]),
+    paidPlan(ADVANCED_PLAN, "Inventory", ["40 empleados", "200 productos", "1000 contactos", "2 fotos por producto", "50 productos con fotos"]),
   ],
   faq: [
     {
@@ -263,7 +286,7 @@ export const INVENTORY: ProductContent = {
     },
     {
       question: "¿Cómo funciona el catálogo público con fotos?",
-      answer: "Cada producto puede tener 1 foto en el plan Gratuito (hasta 20 productos con fotos) o 3 fotos en el plan Básico (hasta el 35 % de tus productos: 49 con 140 productos). Las imágenes se optimizan en el navegador, pesan máximo 1 MB y se guardan en la base de datos.",
+      answer: "Cada producto puede tener 1 foto en el plan Gratuito (hasta 20 productos con fotos), 2 fotos en el plan Básico (hasta 40 productos con fotos) o 2 fotos en el plan Avanzado (hasta 50 productos con fotos). Las imágenes se optimizan en el navegador, pesan máximo 1 MB y se guardan en la base de datos.",
     },
     {
       question: "¿Inventory tiene cocina o preparación de pedidos?",
@@ -382,16 +405,17 @@ export const RESTAURANT: ProductContent = {
   ],
   plans: [
     freePlan(
-      ["15 empleados", "70 productos", "100 contactos", "1 foto por producto", "20 productos con fotos"],
+      ["5 empleados", "30 productos", "40 contactos", "1 foto por producto", "20 productos con fotos"],
       "Sin tarjeta. Ideal para empezar a ordenar mesas, cocina y pedidos.",
       restaurantRegister,
     ),
-    paidPlan("Restaurant", ["30 empleados", "140 productos", "200 contactos", "3 fotos por producto", "49 productos con fotos"]),
+    paidPlan(BASIC_PLAN, "Restaurant", ["10 empleados", "60 productos", "80 contactos", "2 fotos por producto", "40 productos con fotos"]),
+    paidPlan(ADVANCED_PLAN, "Restaurant", ["50 empleados", "250 productos", "1200 contactos", "2 fotos por producto", "50 productos con fotos"]),
   ],
   faq: [
     {
       question: "¿Cómo funciona el menú público con fotos?",
-      answer: "Cada producto puede tener 1 foto en el plan Gratuito (hasta 20 productos con fotos) o 3 fotos en el plan Básico (hasta el 35 % de tus productos: 49 con 140 productos). Las imágenes se optimizan en el navegador, pesan máximo 1 MB y se guardan en la base de datos; además puedes compartir el menú o un producto.",
+      answer: "Cada producto puede tener 1 foto en el plan Gratuito (hasta 20 productos con fotos), 2 fotos en el plan Básico (hasta 40 productos con fotos) o 2 fotos en el plan Avanzado (hasta 50 productos con fotos). Las imágenes se optimizan en el navegador, pesan máximo 1 MB y se guardan en la base de datos; además puedes compartir el menú o un producto.",
     },
     {
       question: "¿Restaurant incluye cocina?",
@@ -509,11 +533,12 @@ export const GYM: ProductContent = {
   ],
   plans: [
     freePlan(
-      ["200 clientes", "10 planes", "Asistencia y pagos sin límite"],
+      ["50 clientes", "5 planes"],
       "Sin tarjeta. Empieza con tu comunidad y crece cuando lo necesites.",
       gymRegister,
     ),
-    paidPlan("Gym", ["400 clientes", "20 planes", "Asistencia y pagos sin límite"]),
+    paidPlan(BASIC_PLAN, "Gym", ["100 clientes", "10 planes"]),
+    paidPlan(ADVANCED_PLAN, "Gym", ["1000 clientes", "20 planes"]),
   ],
   faq: [
     {
@@ -580,13 +605,13 @@ export const HOME_FAQ = [
     answer: "Sí, pero son productos y cuentas independientes. Cada uno tiene su propio registro y su propia operación.",
   },
   {
-    question: "¿Qué cambia con el plan Básico?",
+    question: "¿Qué cambia con los planes Básico y Avanzado?",
     answer:
-      "Las funciones son las mismas. El plan Básico corre en servidores dedicados, amplía los límites y suma soporte prioritario. Cada producto se paga por separado y todavía no está disponible: llega próximamente.",
+      "Las funciones son las mismas. El plan Básico corre en servidores dedicados, duplica los límites del gratuito y suma soporte básico. El plan Avanzado amplía aún más los límites y suma soporte prioritario y acompañamiento para funcionalidades a medida. Cada producto se paga por separado y ambos están próximamente disponibles.",
   },
   {
     question: "¿Puedo subir de plan después?",
     answer:
-      "Sí. Empiezas gratis y, cuando el plan Básico esté disponible, lo activas sobre la misma cuenta: tus datos y tu operación se mantienen.",
+      "Sí. Empiezas gratis y, cuando el plan Básico o Avanzado esté disponible, lo activas sobre la misma cuenta: tus datos y tu operación se mantienen.",
   },
 ];

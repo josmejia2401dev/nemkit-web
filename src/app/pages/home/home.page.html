@@ -167,8 +167,8 @@
 <section id="planes" class="nk-plans section-shell" aria-labelledby="planes-titulo">
   <div class="nk-section-heading">
     <p class="eyebrow">PLANES</p>
-    <h2 id="planes-titulo">Gratis para empezar. Básico cuando necesitas más velocidad.</h2>
-    <p>Las funciones son las mismas en los tres productos. El plan Básico añade servidores dedicados, el doble de límites y soporte prioritario.</p>
+    <h2 id="planes-titulo">Gratis para empezar. Básico y Avanzado cuando necesitas más.</h2>
+    <p>Las funciones son las mismas en los tres productos. Básico añade servidores dedicados, el doble de límites y soporte básico; Avanzado amplía los límites y suma acompañamiento.</p>
   </div>
   <div class="nk-plans-grid">
     <article class="nk-plan-card">
@@ -192,20 +192,43 @@
     </article>
 
     <article class="nk-plan-card nk-plan-card--featured">
-      <span class="nk-plan-badge">{{ paidPlan.available ? "Más velocidad" : "Próximamente" }}</span>
+      <span class="nk-plan-badge">{{ basicPlan.badge }}</span>
       <div>
-        <h3>{{ paidPlan.name }}</h3>
-        <p class="nk-plan-price">{{ paidPlan.price }} <small>{{ paidPlan.period }}</small></p>
-        <p class="nk-plan-note">{{ paidPlan.tagline }}</p>
+        <h3>{{ basicPlan.name }}</h3>
+        <p class="nk-plan-price">{{ basicPlan.price }} <small>{{ basicPlan.period }}</small></p>
+        <p class="nk-plan-note">{{ basicPlan.tagline }}</p>
       </div>
       <ul>
-        @for (benefit of paidPlan.benefits; track benefit) {
+        @for (benefit of basicPlan.benefits; track benefit) {
           <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
         }
       </ul>
       <button class="button" type="button" disabled>Solicitar plan Básico</button>
-      <a class="text-link nk-plan-notify" [href]="paidNotify.href">{{ paidNotify.label }}</a>
-      <p class="nk-plan-detail">{{ paidPlan.note }}</p>
+      <a class="text-link nk-plan-notify" [href]="basicNotifyHref">Avísame cuando esté disponible</a>
+      <p class="nk-plan-detail">{{ basicPlan.note }}</p>
+    </article>
+
+    <article class="nk-plan-card">
+      <span class="nk-plan-badge">{{ advancedPlan.badge }}</span>
+      <div>
+        <h3>{{ advancedPlan.name }}</h3>
+        <p class="nk-plan-price">{{ advancedPlan.price }} <small>{{ advancedPlan.period }}</small></p>
+        <p class="nk-plan-note">{{ advancedPlan.tagline }}</p>
+      </div>
+      <ul>
+        @for (product of products; track product.id) {
+          <li>
+            <span aria-hidden="true">✓</span>
+            {{ product.name.split(" ")[1] }}: {{ product.plans[2].limits.join(" · ") }}
+          </li>
+        }
+        @for (benefit of advancedPlan.benefits; track benefit) {
+          <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
+        }
+      </ul>
+      <button class="button" type="button" disabled>Solicitar plan Avanzado</button>
+      <a class="text-link nk-plan-notify" [href]="advancedNotifyHref">Avísame cuando esté disponible</a>
+      <p class="nk-plan-detail">{{ advancedPlan.note }}</p>
     </article>
   </div>
 </section>

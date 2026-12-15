@@ -1,12 +1,13 @@
 import { Component, computed, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { CUSTOM_DEVELOPMENT } from "../../content/custom";
+import { contactMailto } from "../../content/contact";
 import {
+  ADVANCED_PLAN,
+  BASIC_PLAN,
   GYM,
   HOME_FAQ,
   INVENTORY,
-  PAID_PLAN,
-  PAID_PLAN_NOTIFY,
   PLATFORM_FEATURES,
   PRODUCTS,
   RESTAURANT,
@@ -43,8 +44,10 @@ export class HomePageComponent {
   readonly products = PRODUCTS;
   readonly platformFeatures = PLATFORM_FEATURES;
   readonly faq = HOME_FAQ;
-  readonly paidPlan = PAID_PLAN;
-  readonly paidNotify = PAID_PLAN_NOTIFY;
+  readonly basicPlan = BASIC_PLAN;
+  readonly advancedPlan = ADVANCED_PLAN;
+  readonly basicNotifyHref = contactMailto(BASIC_PLAN.notifySubject);
+  readonly advancedNotifyHref = contactMailto(ADVANCED_PLAN.notifySubject);
 
   readonly heroVisuals = HERO_VISUALS;
   readonly activeVisualId = signal<ProductId>("inventory");

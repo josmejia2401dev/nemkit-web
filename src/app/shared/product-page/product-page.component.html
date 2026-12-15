@@ -103,8 +103,8 @@
   <section id="planes" class="nk-plan section-shell">
     <div class="nk-section-heading">
       <p class="eyebrow">PLANES</p>
-      <h2>Empieza gratis. Sube a Básico cuando necesites velocidad.</h2>
-      <p>Las mismas funciones en los dos planes. Cambian la infraestructura, los límites y el soporte.</p>
+      <h2>Empieza gratis. Sube a Básico o Avanzado cuando necesites más.</h2>
+      <p>Las mismas funciones en los tres planes. Cambian los límites, la infraestructura y el soporte.</p>
     </div>
     <div class="nk-plans-grid">
       @for (plan of product.plans; track plan.id) {
@@ -120,6 +120,11 @@
           <ul>
             @for (limit of plan.limits; track limit) {
               <li><span aria-hidden="true">✓</span>{{ limit }}</li>
+            }
+            @if (plan.benefits?.length) {
+              @for (benefit of plan.benefits; track benefit) {
+                <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
+              }
             }
           </ul>
           @if (plan.cta.href) {
