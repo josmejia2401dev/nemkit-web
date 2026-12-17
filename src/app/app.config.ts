@@ -1,7 +1,7 @@
 import { ApplicationConfig } from "@angular/core";
 import { provideRouter, withInMemoryScrolling } from "@angular/router";
-import { definePreset } from "@primeng/themes";
-import Aura from "@primeng/themes/aura";
+import { definePreset } from "@primeuix/themes";
+import Aura from "@primeuix/themes/aura";
 import { providePrimeNG } from "primeng/config";
 import { routes } from "./app.routes";
 
