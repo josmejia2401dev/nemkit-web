@@ -2282,3 +2282,273 @@ app-product-card {
 .site-header .nav-cta {
   min-height: 44px;
 }
+
+/* ═══════════════════════════════════════════════════
+   Home · foco en desarrollo a la medida
+   ═══════════════════════════════════════════════════ */
+.nk-home {
+  --nk-accent: #5fa98c;
+  --nk-accent-soft: rgba(95, 169, 140, 0.13);
+  --nk-accent-strong: #276650;
+}
+
+.nk-home-hero--custom .nk-home-copy h1 {
+  max-width: 640px;
+}
+
+.nk-home-hero--custom .nk-visual-label {
+  color: var(--label);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.nk-automation-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(480px 260px at 85% 0%, rgba(95, 169, 140, 0.16), transparent 70%),
+    #0a0f0c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.nk-automation-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nk-automation-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--nk-neon-text) 35%, transparent);
+  border-radius: 13px;
+  color: var(--nk-neon-text);
+  background: var(--nk-neon-soft);
+  font-size: 20px;
+}
+
+.nk-automation-head > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.nk-automation-head small {
+  color: var(--nk-neon-text);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.nk-automation-head strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+
+.nk-automation-status {
+  padding: 5px 9px;
+  border: 1px solid rgba(95, 169, 140, 0.35);
+  border-radius: 999px;
+  color: var(--nk-neon-text);
+  background: var(--nk-neon-soft);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nk-automation-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nk-automation-metrics article {
+  display: grid;
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.nk-automation-metrics small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.nk-automation-metrics strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.6vw, 20px);
+  letter-spacing: -0.4px;
+}
+
+.nk-automation-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nk-automation-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d1310;
+}
+
+.nk-automation-steps li > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.nk-automation-steps li > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.nk-automation-steps strong {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nk-automation-steps small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.nk-automation-steps em {
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nk-automation-steps .is-done > span {
+  border-color: color-mix(in srgb, var(--nk-neon-text) 35%, transparent);
+  color: var(--nk-neon-text);
+  background: var(--nk-neon-soft);
+}
+
+.nk-automation-steps .is-done em {
+  color: var(--nk-neon-text);
+}
+
+.nk-automation-steps .is-current {
+  border-color: color-mix(in srgb, var(--nk-neon-text) 35%, var(--line));
+  background: linear-gradient(120deg, rgba(95, 169, 140, 0.1), #0d1310 68%);
+}
+
+.nk-automation-steps .is-current > span {
+  border-color: var(--nk-neon-text);
+  color: #06110a;
+  background: var(--nk-neon-text);
+}
+
+.nk-automation-steps .is-current em {
+  color: var(--nk-neon-text);
+}
+
+.nk-automation-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.4px;
+}
+
+.nk-home-usecases {
+  margin-top: 32px;
+}
+
+.nk-home-subheading {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+
+.nk-home-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.nk-home-more .text-link {
+  min-height: 44px;
+}
+
+.nk-home-product {
+  max-width: 640px;
+}
+
+.nk-home-product app-product-card {
+  display: flex;
+}
+
+@media (max-width: 760px) {
+  .nk-automation-card {
+    padding: 16px;
+  }
+
+  .nk-automation-head {
+    flex-wrap: wrap;
+  }
+
+  .nk-automation-status {
+    margin-left: 56px;
+  }
+
+  .nk-automation-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .nk-automation-steps li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .nk-automation-steps em {
+    grid-column: 2;
+  }
+}

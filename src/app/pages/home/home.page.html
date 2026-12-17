@@ -1,88 +1,149 @@
-<section class="nk-home-hero section-shell">
+<div class="nk-home">
+<section class="nk-home-hero nk-home-hero--custom section-shell">
   <div class="nk-home-copy">
-    <p class="eyebrow"><span></span> SOFTWARE PARA GIMNASIOS + DESARROLLO A LA MEDIDA</p>
-    <h1>Tu gimnasio, en movimiento.<br /><em>Tu software, a tu medida.</em></h1>
+    <p class="eyebrow"><span></span> DESARROLLO A LA MEDIDA · MICRO Y PEQUEÑOS NEGOCIOS</p>
+    <h1>Automatiza tu negocio.<br /><em>En semanas y a bajo costo.</em></h1>
     <p class="nk-home-description">
-      NemGym reúne clientes, planes, membresías, pagos, asistencia, tienda y
-      retención en una sola plataforma. Empieza gratis y, si necesitas algo que
-      no cabe en la plantilla, lo construimos contigo.
+      Construimos webapps, aplicaciones y automatizaciones para emprendimientos,
+      micro y pequeños negocios que quieren dejar las hojas de cálculo atrás.
+      Diagnóstico sin costo, entregables cada semana y precios pensados para la
+      comunidad.
     </p>
     <div class="nk-home-actions">
-      <a class="button" routerLink="/gym">Conocer NemGym <span aria-hidden="true">↗</span></a>
+      <a class="button" [href]="custom.mailto">Cuéntanos tu proyecto <span aria-hidden="true">↗</span></a>
       <div class="nk-home-links">
-        <a class="text-link" routerLink="/planes">Ver plan gratuito <span aria-hidden="true">↗</span></a>
-        <a class="text-link" routerLink="/desarrollo">Desarrollo a la medida <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/desarrollo">Conocer el servicio <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/gym">Ver NemGym <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="nk-home-proof">
-      <span>✓</span> Sin tarjeta
+      <span>✓</span> Diagnóstico sin costo
       <i></i>
-      <span>✓</span> Plan gratuito para siempre
+      <span>✓</span> Entregables semanales
       <i></i>
-      <span>✓</span> Hecho para negocios reales
+      <span>✓</span> Precios accesibles
     </div>
   </div>
 
   <div class="nk-home-visual">
-    <span class="nk-visual-label" role="status">GIMNASIO · MEMBRESÍAS, ASISTENCIA Y TIENDA</span>
-    <app-product-visual kind="gym-dashboard" productId="gym" />
+    <span class="nk-visual-label" role="status">DEL PROCESO MANUAL AL SOFTWARE EN PRODUCCIÓN</span>
+    <div class="nk-automation-card">
+      <header class="nk-automation-head">
+        <span class="nk-automation-mark" aria-hidden="true">⌘</span>
+        <div>
+          <small>SPRINT EN CURSO</small>
+          <strong>Pedidos, cobros y reportes</strong>
+        </div>
+        <span class="nk-automation-status">En progreso</span>
+      </header>
+
+      <div class="nk-automation-metrics">
+        <article>
+          <small>Diagnóstico</small>
+          <strong>2 días</strong>
+        </article>
+        <article>
+          <small>Primer entregable</small>
+          <strong>1–2 semanas</strong>
+        </article>
+        <article>
+          <small>Alcance</small>
+          <strong>Por módulos</strong>
+        </article>
+      </div>
+
+      <ol class="nk-automation-steps">
+        <li class="is-done">
+          <span>01</span>
+          <div>
+            <strong>Diagnóstico del proceso</strong>
+            <small>Hojas de cálculo, WhatsApp y cobros manuales</small>
+          </div>
+          <em>Listo</em>
+        </li>
+        <li class="is-current">
+          <span>02</span>
+          <div>
+            <strong>Sprint 1 · Pedidos y catálogo</strong>
+            <small>Demo funcional para tu equipo</small>
+          </div>
+          <em>En curso</em>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <strong>Automatización y reportes</strong>
+            <small>Alertas, cobros y tablero de control</small>
+          </div>
+          <em>Semana 2</em>
+        </li>
+      </ol>
+
+      <footer class="nk-automation-foot">
+        <span>✓ Revisión humana en cada entrega</span>
+        <span>✓ Precio cerrado por sprint</span>
+      </footer>
+    </div>
   </div>
 </section>
 
-<section class="nk-home-strip" aria-label="Características de NemGym">
+<section class="nk-home-strip" aria-label="Características del desarrollo a la medida">
   <div class="section-shell nk-home-strip-inner">
-    <span>UN PRODUCTO PARA OPERAR TU GIMNASIO</span>
-    <strong><i>🏋</i> GIMNASIOS Y ENTRENAMIENTO</strong>
+    <span>SOFTWARE A LA MEDIDA PARA NEGOCIOS REALES</span>
+    <strong><i>⚡</i> AGENTES + REVISIÓN HUMANA</strong>
     <b></b>
-    <strong><i>▤</i> MEMBRESÍAS, PAGOS Y TIENDA</strong>
+    <strong><i>◷</i> ENTREGAS CADA SEMANA</strong>
     <b></b>
-    <strong><i>✓</i> ASISTENCIA Y RETENCIÓN</strong>
+    <strong><i>◈</i> BAJO COSTO POR MÓDULOS</strong>
     <b></b>
-    <strong><i>◉</i> PLAN GRATUITO</strong>
+    <strong><i>✓</i> MICRO Y PEQUEÑOS NEGOCIOS</strong>
   </div>
 </section>
 
-<section id="productos" class="nk-section section-shell" aria-labelledby="productos-titulo">
+<section id="desarrollo" class="nk-section section-shell" aria-labelledby="desarrollo-titulo">
   <div class="nk-section-heading">
-    <p class="eyebrow">PRODUCTO Y SERVICIO</p>
-    <h2 id="productos-titulo">Empieza con NemGym o construyamos tu software.</h2>
-    <p>Un producto listo para gimnasios y un servicio de desarrollo a la medida para lo que tu negocio necesite.</p>
+    <p class="eyebrow">DESARROLLO A LA MEDIDA</p>
+    <h2 id="desarrollo-titulo">Software a la medida, sin gran presupuesto.</h2>
+    <p>
+      Automatizamos los procesos que hoy te quitan tiempo: pedidos, cobros,
+      reservas, catálogos, reportes e integraciones. Empiezas por un módulo útil
+      y creces por etapas con precio y alcance claros.
+    </p>
   </div>
-  <div class="nk-products-grid nk-products-grid--home">
-    @for (product of products; track product.id) {
-      <app-product-card [product]="product" />
+
+  <div class="nk-feature-grid">
+    @for (benefit of custom.benefits; track benefit.title) {
+      <article class="nk-feature-card">
+        <span class="nk-feature-icon" aria-hidden="true">{{ benefit.icon }}</span>
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.description }}</p>
+      </article>
     }
-    <article class="nk-product-card nk-product-card--custom">
-      <div class="nk-product-card-top">
-        <span class="nk-product-icon" aria-hidden="true">⌘</span>
-        <span class="nk-product-status">Servicio</span>
-      </div>
-      <h3>Desarrollo a la medida</h3>
-      <p class="nk-product-tagline">Construimos lo que tu negocio necesita.</p>
-      <p class="nk-product-description">
-        Webapps, aplicaciones y automatizaciones para pequeñas y medianas
-        empresas. Agentes de desarrollo con IA, revisión humana y entregables
-        semanales.
-      </p>
-      <ul class="nk-product-list">
-        <li><span aria-hidden="true">✓</span>Diagnóstico y propuesta en días</li>
-        <li><span aria-hidden="true">✓</span>Entregables cada semana con Scrum</li>
-        <li><span aria-hidden="true">✓</span>Bajo costo y alcance claro</li>
-        <li><span aria-hidden="true">✓</span>Automatiza procesos manuales</li>
-      </ul>
-      <div class="nk-product-actions">
-        <a class="button" routerLink="/desarrollo">Conocer el servicio <span aria-hidden="true">↗</span></a>
-        <a class="nk-product-login" [href]="custom.mailto">Escríbenos</a>
-      </div>
-    </article>
+  </div>
+
+  <div class="nk-home-usecases">
+    <h3 class="nk-home-subheading">¿Qué puedes automatizar?</h3>
+    <div class="nk-use-grid">
+      @for (useCase of custom.useCases; track useCase) {
+        <article class="nk-use-card">
+          <span aria-hidden="true">↗</span>
+          <p>{{ useCase }}</p>
+        </article>
+      }
+    </div>
+  </div>
+
+  <div class="nk-home-more">
+    <a class="button" [href]="custom.mailto">Hablemos de tu proceso <span aria-hidden="true">↗</span></a>
+    <a class="text-link" routerLink="/desarrollo">Ver alcance y proceso completo <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
-<section id="plataforma" class="nk-platform section-shell">
+<section id="enfoque" class="nk-platform section-shell" aria-labelledby="enfoque-titulo">
   <div class="nk-section-heading">
-    <p class="eyebrow">LA BASE DE NEMGYM</p>
-    <h2>Un producto claro, una base sólida.</h2>
-    <p>La operación de tu gimnasio con cuentas, permisos y seguridad pensadas para trabajar todos los días.</p>
+    <p class="eyebrow">POR QUÉ NEMKIT</p>
+    <h2 id="enfoque-titulo">Tecnología accesible con un método claro.</h2>
+    <p>Combinamos inteligencia artificial, base propia y acompañamiento cercano para entregar software útil sin inflar el costo.</p>
   </div>
   <div class="nk-platform-grid">
     @for (feature of platformFeatures; track feature.title) {
@@ -95,28 +156,34 @@
   </div>
 </section>
 
-<section id="planes" class="nk-plans section-shell" aria-labelledby="planes-titulo">
+<section class="nk-steps section-shell" aria-labelledby="proceso-titulo">
   <div class="nk-section-heading">
-    <p class="eyebrow">PLAN ÚNICO</p>
-    <h2 id="planes-titulo">Un solo plan: Gratuito para siempre.</h2>
-    <p>Sin tarjeta y sin permanencia. Empieza con lo esencial para operar tu gimnasio desde el primer día.</p>
+    <p class="eyebrow">CÓMO TRABAJAMOS</p>
+    <h2 id="proceso-titulo">De la idea al primer entregable en semanas.</h2>
   </div>
-  <div class="nk-plans-grid nk-plans-grid--single">
-    <article class="nk-plan-card nk-plan-card--featured nk-plan-card--single">
-      <div>
-        <h3>{{ plan.name }}</h3>
-        <p class="nk-plan-price">{{ plan.price }} <small>{{ plan.period }}</small></p>
-        <p class="nk-plan-note">{{ plan.tagline }}</p>
-      </div>
-      <ul>
-        @for (limit of plan.limits; track limit) {
-          <li><span aria-hidden="true">✓</span>{{ limit }}</li>
-        }
-      </ul>
-      <a class="button" [href]="plan.cta.href">Empezar gratis <span aria-hidden="true">↗</span></a>
-      <a class="text-link" routerLink="/planes">Ver el plan en detalle <span aria-hidden="true">↗</span></a>
-      <p class="nk-plan-detail">{{ plan.note }}</p>
-    </article>
+  <div class="nk-steps-grid">
+    @for (step of custom.steps; track step.index) {
+      <article>
+        <span>{{ step.index }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section id="productos" class="nk-section section-shell" aria-labelledby="productos-titulo">
+  <div class="nk-section-heading">
+    <p class="eyebrow">PRODUCTO NEMKIT</p>
+    <h2 id="productos-titulo">¿Tienes un gimnasio? Conoce NemGym.</h2>
+    <p>
+      Si tu negocio es un gimnasio o centro de entrenamiento, NemGym ya tiene
+      listos clientes, membresías, asistencia y tienda. Todas sus funciones y
+      detalles están en su página.
+    </p>
+  </div>
+  <div class="nk-home-product">
+    <app-product-card [product]="gym" />
   </div>
 </section>
 
@@ -148,18 +215,6 @@
   </div>
 </section>
 
-<section class="nk-steps section-shell">
-  <div class="nk-section-heading">
-    <p class="eyebrow">CÓMO EMPEZAR</p>
-    <h2>De la decisión a la operación.</h2>
-  </div>
-  <div class="nk-steps-grid">
-    <article><span>01</span><h3>Crea tu cuenta</h3><p>Registra tu gimnasio y empieza con el plan gratuito, sin tarjeta.</p></article>
-    <article><span>02</span><h3>Configura tu operación</h3><p>Define planes, registra clientes y cobra sus membresías.</p></article>
-    <article><span>03</span><h3>Controla y retén</h3><p>Gestiona asistencias, tienda, pagos y clientes que necesitan seguimiento.</p></article>
-  </div>
-</section>
-
 <section class="nk-faq section-shell">
   <div class="nk-section-heading">
     <p class="eyebrow">PREGUNTAS FRECUENTES</p>
@@ -178,12 +233,13 @@
 <section id="empezar" class="nk-final-cta section-shell">
   <div>
     <p class="eyebrow">TU SIGUIENTE PASO</p>
-    <h2>Empieza gratis con NemGym o hablemos de tu proyecto.</h2>
-    <p>NemGym se registra en minutos; el desarrollo a la medida empieza con una conversación.</p>
+    <h2>Cuéntanos qué proceso quieres automatizar.</h2>
+    <p>Un correo con tu idea es suficiente para agendar un diagnóstico sin costo y proponerte un primer módulo.</p>
   </div>
   <div class="nk-final-actions">
-    <a class="button" [href]="gym.registerUrl">Crear cuenta NemGym <span aria-hidden="true">↗</span></a>
-    <a class="button button--light" [href]="custom.mailto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
-    <a class="text-link" routerLink="/planes">Ver plan gratuito</a>
+    <a class="button" [href]="custom.mailto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+    <a class="text-link" routerLink="/desarrollo">Conocer el servicio</a>
+    <a class="text-link" routerLink="/gym">Ver NemGym</a>
   </div>
 </section>
+</div>

@@ -37,11 +37,10 @@
     [class.main-nav--open]="menuOpen()"
     aria-label="Principal"
   >
-    <a routerLink="/gym" routerLinkActive="is-active" (click)="closeMenu()">NemGym</a>
-    <a routerLink="/planes" routerLinkActive="is-active" (click)="closeMenu()">Planes</a>
-    <a routerLink="/nosotros" routerLinkActive="is-active" (click)="closeMenu()">Nosotros</a>
     <a routerLink="/desarrollo" routerLinkActive="is-active" (click)="closeMenu()">A la medida</a>
+    <a routerLink="/gym" routerLinkActive="is-active" (click)="closeMenu()">NemGym</a>
+    <a routerLink="/nosotros" routerLinkActive="is-active" (click)="closeMenu()">Nosotros</a>
     <a class="nav-login" [href]="gym.loginUrl">Iniciar sesión</a>
-    <a class="button button-small nav-cta" [href]="gym.registerUrl">Crear cuenta</a>
+    <a class="button button-small nav-cta" [href]="custom.mailto">Hablemos de tu proyecto</a>
   </nav>
 </header>

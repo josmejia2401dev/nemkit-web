@@ -287,56 +287,56 @@ export const PRODUCTS: ProductContent[] = [GYM];
 
 export const PLATFORM_FEATURES = [
   {
-    icon: "⚿",
-    title: "Cuentas y roles",
-    description: "Un administrador y su equipo con permisos claros para operar el gimnasio.",
+    icon: "◈",
+    title: "Pensado para negocios pequeños",
+    description: "Precios accesibles, alcance por módulos y una propuesta que se ajusta a tu presupuesto.",
   },
   {
-    icon: "▦",
-    title: "Multiempresa",
-    description: "Cada negocio ve solo su información, sus clientes y sus movimientos.",
+    icon: "⚡",
+    title: "Agentes + revisión humana",
+    description: "Aceleramos el desarrollo con inteligencia artificial y revisamos cada entrega antes de compartirla.",
   },
   {
-    icon: "↗",
-    title: "Reportes",
-    description: "Indicadores y consultas por período para decidir con datos del negocio.",
+    icon: "◷",
+    title: "Entregables semanales",
+    description: "Cada semana ves algo funcional, lo pruebas y ajustas prioridades con nosotros.",
   },
   {
-    icon: "✓",
-    title: "Seguridad",
-    description: "Sesiones seguras, refresh tokens y permisos por rol en cada operación.",
+    icon: "◎",
+    title: "Empieza por un módulo",
+    description: "Arrancamos por el proceso que más te cuesta y crecemos por etapas, sin pagar todo de una vez.",
   },
   {
     icon: "✳",
     title: "Base Nemkit",
-    description: "La misma base técnica de Nemkit, pensada para negocios reales.",
+    description: "Reutilizamos componentes probados para construir más rápido y a bajo costo.",
   },
   {
-    icon: "◉",
-    title: "Plan gratuito",
-    description: "Empieza sin tarjeta y con las funciones esenciales para operar desde hoy.",
+    icon: "✓",
+    title: "Alcance y precio claros",
+    description: "Cada sprint tiene entregables y precio definidos: sin costos ocultos ni letra menuda.",
   },
 ];
 
 export const HOME_FAQ = [
   {
-    question: "¿Qué puedo hacer con NemGym?",
+    question: "¿Qué procesos puedo automatizar?",
     answer:
-      "Gestionar clientes, planes, membresías, pagos, gastos, asistencia, tienda, cartera, recordatorios y reportes de tu gimnasio desde una sola aplicación web.",
+      "Cobros, pedidos, reservas, catálogos, reportes, integraciones con correo o WhatsApp y cualquier tarea repetitiva que hoy haces en hojas de cálculo.",
   },
   {
-    question: "¿Cuánto cuesta empezar?",
+    question: "¿Cuánto cuesta y en cuánto tiempo lo veo?",
     answer:
-      "El plan Gratuito es para siempre y no requiere tarjeta. Incluye hasta 50 clientes y 5 planes de membresía, con asistencia, tienda y reportes.",
+      "Empezamos con un diagnóstico sin costo y trabajamos por sprints con precio cerrado. El primer entregable funcional lo ves en semanas y pagas por avance.",
   },
   {
-    question: "¿Nemkit solo ofrece NemGym?",
+    question: "¿Trabajan con microempresas y pequeños negocios?",
     answer:
-      "Hoy el producto disponible es Nemkit Gym. Si necesitas algo que no cabe en la plataforma, también construimos software y automatizaciones a la medida.",
+      "Sí. El servicio está pensado para emprendimientos, micro y pequeños negocios que quieren automatizar procesos a bajo costo y sin asumir el costo de una gran consultoría.",
   },
   {
-    question: "¿Dónde veo la misión, visión y quiénes somos?",
+    question: "¿Qué es NemGym y para quién es?",
     answer:
-      "En las secciones de Nosotros, Misión y Visión del portal encuentras la historia, el propósito y los valores que guían a Nemkit.",
+      "NemGym es nuestro producto para gimnasios y centros de entrenamiento: reúne clientes, membresías, asistencia, pagos, tienda y retención. Todas sus funciones están en la página de NemGym.",
   },
 ];

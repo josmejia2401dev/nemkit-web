@@ -1,6 +1,6 @@
 # nemkit-web
 
-Portal público de **Nemkit** para presentar **NemGym** y el servicio de desarrollo a la medida:
+Portal público de **Nemkit** enfocado en el servicio de **desarrollo a la medida** para micro y pequeños negocios, con **NemGym** como producto para gimnasios:
 
 | Producto / servicio | App / URL | Estado |
 |---|---|---|
@@ -28,9 +28,9 @@ Producción:
 ## Rutas
 
 ```text
-/            Landing principal: NemGym, plan gratuito, nosotros y desarrollo a la medida
+/            Landing principal enfocada en desarrollo a la medida (NemGym como producto secundario)
 /gym         Subpágina de NemGym: descripción, funciones, características y plan
-/planes      Plan gratuito de NemGym (único plan publicado)
+/planes      Redirección a /gym (el plan de NemGym vive en su subpágina)
 /nosotros    Quiénes somos
 /mision      Misión
 /vision      Visión
@@ -62,11 +62,11 @@ Netlify sigue funcionando con `netlify.toml` mientras se completa la migración.
 
 - `src/app/app.routes.ts`: rutas del portal y metadatos SEO por ruta.
 - `src/app/core/seo.service.ts`: actualización dinámica de title, meta, canonical y Open Graph.
-- `src/app/content/products.ts`: contenido de NemGym, plan gratuito y base de la plataforma.
+- `src/app/content/products.ts`: contenido de NemGym, preguntas frecuentes y base de la plataforma.
 - `src/app/content/company.ts`: contenido de quiénes somos, misión y visión.
 - `src/app/content/custom.ts`: contenido del servicio de desarrollo a la medida.
 - `src/app/content/contact.ts`: correo de contacto y helper `mailto`.
-- `src/app/pages/`: home, desarrollo, NemGym, planes, nosotros/misión/visión y legal.
+- `src/app/pages/`: home, desarrollo, NemGym, nosotros/misión/visión y legal.
 - `src/app/shared/`: header, footer, tarjetas, visuales y página de producto.
 - `src/styles.css`: sistema visual y estilos del portal.
 - `src/index.html`: SEO base, Open Graph, Twitter y JSON-LD.
@@ -78,4 +78,4 @@ Netlify sigue funcionando con `netlify.toml` mientras se completa la migración.
   textos `#F3F6F4` / `#A6B3AB`.
 - NemGym: acento azul cielo `#7DD3FC` y soporte `#0369A1`.
 - Tipografía: Space Grotesk, Inter y JetBrains Mono.
-- Stack: Angular 19 standalone, TailwindCSS 4 y PrimeNG 19.
+- Stack: Angular 21 standalone, TailwindCSS 4 y PrimeNG 21.

@@ -16,19 +16,18 @@
       </span>
       <span class="brand-name">nemkit<span>negocios conectados</span></span>
     </a>
-    <p>NemGym y desarrollo a la medida. Software accesible para hacer crecer tu negocio.</p>
+    <p>Desarrollo a la medida para micro y pequeños negocios, y NemGym para gimnasios. Software accesible para hacer crecer tu negocio.</p>
   </div>
 
   <div class="footer-links">
+    <a routerLink="/desarrollo">Desarrollo a la medida</a>
     <a routerLink="/gym">NemGym</a>
-    <a routerLink="/planes">Plan gratuito</a>
     <a routerLink="/nosotros">Quiénes somos</a>
     <a routerLink="/mision">Misión</a>
     <a routerLink="/vision">Visión</a>
-    <a routerLink="/desarrollo">Desarrollo a la medida</a>
+    <a [href]="custom.mailto">Hablemos: {{ custom.email }}</a>
     <a [href]="gym.loginUrl">Entrar a NemGym</a>
     <a [href]="gym.registerUrl">Crear cuenta gratis</a>
-    <a [href]="custom.mailto">Hablemos: {{ custom.email }}</a>
     <a routerLink="/legal/terminos">Términos y Condiciones</a>
     <a routerLink="/legal/privacidad">Política de Datos</a>
   </div>

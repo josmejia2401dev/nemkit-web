@@ -3,14 +3,14 @@ import { Routes } from "@angular/router";
 export const routes: Routes = [
   {
     path: "",
-    title: "NemGym y desarrollo de software accesible — Nemkit",
+    title: "Desarrollo de software a la medida en semanas — Nemkit",
     data: {
       seo: {
-        title: "NemGym y desarrollo de software accesible — Nemkit",
+        title: "Desarrollo de software a la medida en semanas — Nemkit",
         description:
-          "NemGym reúne clientes, membresías, asistencia, tienda y retención para tu gimnasio, con un plan gratuito sin tarjeta. También construimos software a la medida para pequeños negocios.",
+          "Automatizamos procesos de micro y pequeños negocios con webapps y aplicaciones a bajo costo y entregas semanales. También creamos NemGym para gimnasios.",
         keywords:
-          "nemgym, nemkit, software para gimnasios, gestión de gimnasios, membresías, asistencia, tienda para gimnasios, retención de clientes, desarrollo a la medida, software accesible",
+          "desarrollo a la medida, software a la medida, automatización de procesos, webapps para pequeños negocios, microempresas, software accesible, nemkit, nemgym",
         path: "",
       },
     },
@@ -35,19 +35,8 @@ export const routes: Routes = [
   },
   {
     path: "planes",
-    title: "Plan gratuito de NemGym — Nemkit",
-    data: {
-      seo: {
-        title: "Plan gratuito de NemGym — Nemkit",
-        description:
-          "NemGym tiene un plan Gratuito para siempre, sin tarjeta. Incluye hasta 50 clientes, 5 planes de membresía, asistencia, tienda y reportes.",
-        keywords:
-          "plan gratuito gimnasio, nemgym gratis, software para gimnasios gratis, plan de gimnasio sin tarjeta",
-        path: "/planes",
-      },
-    },
-    loadComponent: () =>
-      import("./pages/plans/plans.page").then((module) => module.PlansPageComponent),
+    redirectTo: "gym",
+    pathMatch: "full",
   },
   {
     path: "nosotros",

@@ -13,9 +13,9 @@ interface SeoData {
 
 const BASE_URL = "https://nemkit.pages.dev";
 const DEFAULT_SEO: SeoData = {
-  title: "NemGym y desarrollo de software accesible — Nemkit",
+  title: "Desarrollo de software a la medida en semanas — Nemkit",
   description:
-    "NemGym reúne clientes, membresías, asistencia, tienda y retención para tu gimnasio, con un plan gratuito sin tarjeta. También construimos software a la medida para pequeños negocios.",
+    "Automatizamos procesos de micro y pequeños negocios con webapps y aplicaciones a bajo costo y entregas semanales. También creamos NemGym para gimnasios.",
   path: "",
 };
 
