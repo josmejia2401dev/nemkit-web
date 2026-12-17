@@ -76,6 +76,6 @@ Netlify sigue funcionando con `netlify.toml` mientras se completa la migración.
 
 - Base oscura: `#070A08`, paneles `#0D1310`, bordes `#1E2A24`,
   textos `#F3F6F4` / `#A6B3AB`.
-- NemGym: acento azul cielo `#7DD3FC` y soporte `#0369A1`.
+- NemGym: acento petróleo `#276650`, hover `#327A60` y texto de acento `#5FA98C` (igual que la app de NemGym).
 - Tipografía: Space Grotesk, Inter y JetBrains Mono.
 - Stack: Angular 21 standalone, TailwindCSS 4 y PrimeNG 21.

@@ -7,9 +7,9 @@
 
 :host-context(.pv--gym),
 .pv--gym {
-  --pv-accent: #7dd3fc;
-  --pv-accent-soft: rgba(125, 211, 252, 0.14);
-  --pv-accent-strong: #0369a1;
+  --pv-accent: #5FA98C;
+  --pv-accent-soft: rgba(95, 169, 140, 0.14);
+  --pv-accent-strong: #276650;
 }
 
 .pv {
