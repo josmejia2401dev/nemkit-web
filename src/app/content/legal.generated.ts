@@ -29,14 +29,14 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     "title": "Términos y Condiciones de Uso de NemKit",
     "version": "2026-12-03",
     "updatedAt": "2026-12-03",
-    "summary": "Reglas de uso de la plataforma NemKit y de sus módulos (Inventario, Restaurante y Notificaciones): aceptación, disponibilidad, responsabilidades, propiedad intelectual y modificaciones.",
+    "summary": "Reglas de uso de la plataforma NemKit y de sus módulos y servicios: aceptación, disponibilidad, responsabilidades, propiedad intelectual y modificaciones.",
     "notice": "NemKit puede actualizar, modificar o reemplazar estos Términos y Condiciones en cualquier momento y sin previo aviso. La versión vigente es la publicada en la plataforma, con su fecha de actualización. El uso continuado del servicio después de una modificación implica su aceptación. Si no estás de acuerdo con la versión vigente, debes dejar de usar la plataforma.",
     "sections": [
       {
         "id": "aceptacion",
         "title": "1. Aceptación",
         "paragraphs": [
-          "Bienvenido a NemKit. Estos Términos y Condiciones regulan el acceso y uso de la plataforma NemKit y de cualquiera de sus módulos, funcionalidades, productos o servicios asociados, incluyendo, sin limitarse a, NemKit Inventario, NemKit Restaurante, NemKit Notificaciones y los sitios web relacionados.",
+          "Bienvenido a NemKit. Estos Términos y Condiciones regulan el acceso y uso de la plataforma NemKit y de cualquiera de sus módulos, funcionalidades, productos o servicios asociados, incluyendo, sin limitarse a, NemGym, NemKit Notificaciones y los sitios web relacionados.",
           "Al registrarte, marcar la casilla de aceptación, acceder, navegar o utilizar la plataforma, declaras que has leído y entiendes estos Términos y Condiciones y que los aceptas de forma libre, previa y expresa.",
           "Para usar NemKit debes ser mayor de edad y tener capacidad legal para contratar. Si usas la plataforma en nombre de una persona jurídica, declaras contar con la autorización suficiente para obligarla.",
           "Si no estás de acuerdo con alguna de las disposiciones aquí establecidas, deberás abstenerte de registrarte y de utilizar los servicios ofrecidos por NemKit."
@@ -46,7 +46,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         "id": "naturaleza-del-servicio",
         "title": "2. Naturaleza del servicio",
         "paragraphs": [
-          "NemKit es una plataforma tecnológica desarrollada para facilitar la gestión de información, inventarios, operaciones comerciales, pedidos, comunicaciones y procesos administrativos mediante herramientas digitales.",
+          "NemKit es una plataforma tecnológica desarrollada para facilitar la gestión de información, operaciones comerciales, pedidos, comunicaciones y procesos administrativos mediante herramientas digitales.",
           "La plataforma puede encontrarse en etapas de diseño, desarrollo, validación, pruebas, implementación o mejora continua, y evoluciona de forma permanente. Por tal motivo, el usuario acepta que:"
         ],
         "bullets": [
@@ -242,7 +242,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         "title": "1. Introducción y alcance",
         "paragraphs": [
           "La presente Política de Tratamiento de Datos Personales describe la forma en que NemKit recopila, utiliza, almacena, protege y trata los datos personales de sus usuarios.",
-          "Esta política se aplica a NemKit Inventario, NemKit Restaurante, NemKit Notificaciones, los sitios web asociados, las aplicaciones móviles y los servicios relacionados con la plataforma.",
+          "Esta política se aplica a NemGym, NemKit Notificaciones, los sitios web asociados, las aplicaciones móviles y los servicios relacionados con la plataforma.",
           "Al registrarte y aceptar esta política autorizas el tratamiento de tus datos personales en los términos aquí descritos. La autorización para comunicaciones comerciales es independiente y opcional."
         ]
       },
@@ -279,7 +279,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Datos de identificación y contacto: nombre y apellidos, correo electrónico, número telefónico, nombre comercial o empresarial.",
           "Datos de la cuenta: credenciales de acceso (almacenadas de forma cifrada), roles, plan y configuración.",
           "Datos técnicos: dirección IP, tipo de dispositivo, sistema operativo, navegador utilizado, identificadores de sesión y registros de acceso.",
-          "Datos operativos: inventarios, productos, precios, pedidos, configuraciones e información cargada voluntariamente por el usuario.",
+          "Datos operativos: catálogos, productos, precios, pedidos, configuraciones e información cargada voluntariamente por el usuario.",
           "Datos de uso: funcionalidades utilizadas, errores y métricas agregadas para mejorar el servicio."
         ]
       },

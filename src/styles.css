@@ -540,20 +540,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 .benefit-card h3 { max-width: 260px; margin-bottom: 10px; color: var(--nk-text); font-size: 18px; font-weight: 600; letter-spacing: -.4px; line-height: 1.3; }
 .benefit-card p { margin-bottom: 0; color: var(--nk-body); font-size: 13.5px; line-height: 1.7; }
 
-/* ── Modo restaurante ───────────────────────────────────────────── */
-.restaurant-band { overflow: hidden; border-top: 1px solid var(--nk-line); border-bottom: 1px solid var(--nk-line); background: #0A0F0C; }
-.restaurant-inner { display: grid; min-height: 560px; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 56px; padding-top: 86px; padding-bottom: 86px; }
-.restaurant-band .eyebrow--light { color: var(--nk-neon-text); }
-.restaurant-copy h2 { margin-bottom: 16px; color: var(--nk-text); font-size: clamp(32px, 4.1vw, 48px); font-weight: 700; letter-spacing: -1.8px; line-height: 1.06; }
-.restaurant-copy h2 em { color: var(--nk-neon-text); font-style: normal; }
-.restaurant-copy > p:not(.eyebrow) { max-width: 480px; margin: 0 0 26px; color: var(--nk-body); font-size: 14px; line-height: 1.8; }
-.restaurant-features { display: grid; gap: 16px; margin: 0 0 28px; padding: 0; list-style: none; }
-.restaurant-features li { display: flex; align-items: flex-start; gap: 14px; }
-.restaurant-features li > span { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid #26342C; border-radius: 10px; background: #121A15; font-size: 16px; }
-.restaurant-features b { display: block; margin-bottom: 4px; color: var(--nk-text); font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: -.2px; }
-.restaurant-features p { margin: 0; color: #93A198; font-size: 13px; line-height: 1.65; }
-.restaurant-art { position: relative; display: grid; min-height: 390px; place-items: center; }
-.restaurant-art::before { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgba(95, 169, 140, .09), transparent 68%); content: ""; }
 .resto-ticket {
   position: relative;
   z-index: 1;
@@ -672,15 +658,12 @@ h1, h2, h3 { font-family: var(--font-display); }
 /* ── Ajustes tipográficos ───────────────────────────────────────── */
 .section-intro > p:last-child,
 .benefit-card p,
-.restaurant-copy > p:not(.eyebrow),
-.restaurant-features p,
 .feature-copy > p:not(.eyebrow),
 .feature-copy li,
 .steps-grid p,
 .cta-content > p:not(.eyebrow) { font-size: 14px; }
 
 .benefit-card p,
-.restaurant-features p,
 .feature-copy > p:not(.eyebrow),
 .steps-grid p,
 .cta-content > p:not(.eyebrow) { line-height: 1.7; }
@@ -716,9 +699,9 @@ h1, h2, h3 { font-family: var(--font-display); }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 40px; padding-top: 68px; padding-bottom: 64px; }
   .hero h1 { max-width: 640px; }
   .hero-visual { max-width: 620px; margin: 0 auto; }
-  .restaurant-inner, .feature-band-inner { grid-template-columns: 1fr; gap: 36px; }
-  .restaurant-art, .feature-art { order: 2; }
-  .restaurant-copy, .feature-copy { order: 1; }
+  .feature-band-inner { grid-template-columns: 1fr; gap: 36px; }
+  .feature-art { order: 2; }
+  .feature-copy { order: 1; }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .closing-cta { padding: 46px 42px; }
   .cta-mark { right: 30px; opacity: .7; }
@@ -789,9 +772,8 @@ h1, h2, h3 { font-family: var(--font-display); }
   .product-grid, .benefit-grid { grid-template-columns: 1fr; margin-top: 32px; }
   .product-card { padding: 22px; }
   .benefit-card { min-height: auto; padding: 24px; }
-  .restaurant-inner, .feature-band-inner { padding-top: 64px; padding-bottom: 64px; }
-  .restaurant-art, .feature-art { min-height: 330px; }
-  .restaurant-copy h2 h2 { font-size: 34px; }
+  .feature-band-inner { padding-top: 64px; padding-bottom: 64px; }
+  .feature-art { min-height: 330px; }
   .steps-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
   .closing-cta { min-height: auto; padding: 36px 26px; border-radius: 16px; }
   .cta-mark { right: -30px; bottom: -20px; width: 220px; height: 220px; opacity: .45; }
@@ -801,8 +783,6 @@ h1, h2, h3 { font-family: var(--font-display); }
   .site-footer > small { margin-top: 6px; line-height: 1.7; }
   .section-intro > p:last-child,
   .benefit-card p,
-  .restaurant-copy > p:not(.eyebrow),
-  .restaurant-features p,
   .feature-copy > p:not(.eyebrow),
   .feature-copy li,
   .steps-grid p,
@@ -834,7 +814,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   }
 }
 
-/* ── Portal Inventory + Restaurant ─────────────────────────────────────── */
+/* ── Portal NemGym ───────────────────────────────────────────────────── */
 
 .main-nav > a.is-active {
   color: var(--accent);
@@ -1010,10 +990,8 @@ h1, h2, h3 { font-family: var(--font-display); }
   background: var(--accent);
 }
 
-.nk-visual-tabs--restaurant { --accent: #e0a458; }
 .nk-visual-tabs--gym { --accent: #7dd3fc; }
 
-.nk-visual-tabs--restaurant .nk-visual-tab.is-active { color: #1b1206; }
 .nk-visual-tabs--gym .nk-visual-tab.is-active { color: #04121d; }
 
 .nk-visual-tab:focus-visible {
@@ -1124,18 +1102,6 @@ app-product-card {
   background:
     radial-gradient(420px 240px at 90% 0%, var(--nk-accent-soft), transparent 70%),
     #0d1310;
-}
-
-.nk-product-card--inventory {
-  --nk-accent: #5fa98c;
-  --nk-accent-strong: #276650;
-  --nk-accent-soft: rgba(95, 169, 140, 0.14);
-}
-
-.nk-product-card--restaurant {
-  --nk-accent: #e0a458;
-  --nk-accent-strong: #b5653a;
-  --nk-accent-soft: rgba(224, 164, 88, 0.14);
 }
 
 .nk-product-card--gym {
@@ -1273,14 +1239,6 @@ app-product-card {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #0d1310;
-}
-
-.nk-compare-card--inventory {
-  --nk-accent: #5fa98c;
-}
-
-.nk-compare-card--restaurant {
-  --nk-accent: #e0a458;
 }
 
 .nk-compare-card--gym {
@@ -1462,12 +1420,6 @@ app-product-card {
   --nk-accent: #5fa98c;
   --nk-accent-soft: rgba(95, 169, 140, 0.13);
   --nk-accent-strong: #276650;
-}
-
-.nk-page--restaurant {
-  --nk-accent: #e0a458;
-  --nk-accent-soft: rgba(224, 164, 88, 0.13);
-  --nk-accent-strong: #b5653a;
 }
 
 .nk-page--gym {
@@ -2109,4 +2061,224 @@ app-product-card {
   .nk-mission {
     padding-top: 56px;
   }
+}
+
+/* ═══════════════════════════════════════════════════
+   Landing NemGym, planes y páginas de empresa
+   ═══════════════════════════════════════════════════ */
+.nk-products-grid--home {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+}
+
+.nk-plans-grid--single {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+}
+
+.nk-plan-card--single {
+  width: 100%;
+}
+
+.nk-plan-card--single .button {
+  width: 100%;
+}
+
+.nk-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nk-spec-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.nk-spec-card small {
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.nk-spec-card strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.nk-feature-grid--compact {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.nk-about-aside {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(420px 260px at 90% 0%, var(--nk-accent-soft), transparent 70%),
+    #0d1310;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.nk-about-aside .eyebrow {
+  margin: 0;
+  color: var(--nk-accent);
+}
+
+.nk-about-aside p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.nk-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nk-about-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+  background:
+    radial-gradient(360px 220px at 90% 0%, rgba(125, 211, 252, 0.10), transparent 70%),
+    #0d1310;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.nk-about-card:hover {
+  border-color: var(--nk-accent);
+  transform: translateY(-2px);
+}
+
+.nk-about-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+
+.nk-about-card p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.nk-about-card strong {
+  color: var(--nk-accent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nk-about-icon {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--nk-accent);
+  background: var(--nk-accent-soft);
+  font-size: 17px;
+}
+
+.nk-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nk-about-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-soft);
+  background: #0d1310;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.nk-about-link span {
+  color: var(--nk-accent);
+}
+
+.nk-about-link:hover,
+.nk-about-link.is-current {
+  border-color: var(--nk-accent);
+  color: var(--nk-accent);
+}
+
+@media (max-width: 980px) {
+  .nk-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nk-products-grid--home,
+  .nk-plans-grid--single,
+  .nk-about-grid,
+  .nk-spec-grid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+  .nk-about-aside {
+    padding: 20px;
+  }
+}
+
+/* Footer del portal: columna de marca legible + enlaces agrupados. */
+.site-footer {
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.footer-links {
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.site-header .nav-cta {
+  min-height: 44px;
 }

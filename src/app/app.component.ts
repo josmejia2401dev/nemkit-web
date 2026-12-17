@@ -1,6 +1,7 @@
 import { ViewportScroller } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
+import { SeoService } from "./core/seo.service";
 import { SiteFooterComponent } from "./shared/site-footer/site-footer.component";
 import { SiteHeaderComponent } from "./shared/site-header/site-header.component";
 
@@ -14,6 +15,7 @@ export class AppComponent {
   private viewportScroller = inject(ViewportScroller);
 
   constructor() {
+    inject(SeoService).init();
     // El router ignora `scroll-padding-top`; replicamos ese offset para que los
     // enlaces con fragment no dejen el título bajo la cabecera fija.
     this.viewportScroller.setOffset(() => {

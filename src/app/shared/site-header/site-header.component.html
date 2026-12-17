@@ -37,30 +37,11 @@
     [class.main-nav--open]="menuOpen()"
     aria-label="Principal"
   >
+    <a routerLink="/gym" routerLinkActive="is-active" (click)="closeMenu()">NemGym</a>
+    <a routerLink="/planes" routerLinkActive="is-active" (click)="closeMenu()">Planes</a>
+    <a routerLink="/nosotros" routerLinkActive="is-active" (click)="closeMenu()">Nosotros</a>
     <a routerLink="/desarrollo" routerLinkActive="is-active" (click)="closeMenu()">A la medida</a>
-    <a routerLink="/inventory" routerLinkActive="is-active" (click)="closeMenu()">Inventory</a>
-    <a routerLink="/restaurant" routerLinkActive="is-active" (click)="closeMenu()">Restaurant</a>
-    <a routerLink="/gym" routerLinkActive="is-active" (click)="closeMenu()">Gym</a>
-    <a routerLink="/" fragment="productos" (click)="closeMenu()">Productos</a>
-    <a routerLink="/" fragment="plataforma" (click)="closeMenu()">Plataforma</a>
-    <a routerLink="/" fragment="planes" (click)="closeMenu()">Planes</a>
-
-    <details class="nav-dropdown">
-      <summary class="nav-login">Iniciar sesión</summary>
-      <div class="nav-dropdown-menu">
-        <a [href]="inventory.loginUrl">Inventory</a>
-        <a [href]="restaurant.loginUrl">Restaurant</a>
-        <a [href]="gym.loginUrl">Gym</a>
-      </div>
-    </details>
-
-    <details class="nav-dropdown">
-      <summary class="button button-small nav-cta">Crear cuenta</summary>
-      <div class="nav-dropdown-menu">
-        <a [href]="inventory.registerUrl">Inventory</a>
-        <a [href]="restaurant.registerUrl">Restaurant</a>
-        <a [href]="gym.registerUrl">Gym</a>
-      </div>
-    </details>
+    <a class="nav-login" [href]="gym.loginUrl">Iniciar sesión</a>
+    <a class="button button-small nav-cta" [href]="gym.registerUrl">Crear cuenta</a>
   </nav>
 </header>

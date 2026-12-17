@@ -1,15 +1,12 @@
 # nemkit-web
 
-Portal público de **Nemkit** para presentar sus productos y el servicio de desarrollo a la medida:
+Portal público de **Nemkit** para presentar **NemGym** y el servicio de desarrollo a la medida:
 
-| Producto | App | Estado |
+| Producto / servicio | App / URL | Estado |
 |---|---|---|
-| Nemkit Inventory | `https://neminv.pages.dev` | Disponible |
-| Nemkit Restaurant | `https://nemres.pages.dev` | Disponible |
+| NemGym | `https://nemgym.pages.dev` | Disponible |
 | Desarrollo a la medida | `https://nemkit.pages.dev/desarrollo` | Disponible |
 | Nemkit (este portal) | `https://nemkit.pages.dev` | — |
-
-Notify no forma parte de este portal: es un producto privado e interno.
 
 ## Desarrollo
 
@@ -20,24 +17,25 @@ npm start -- --port 4400
 
 Abre `http://localhost:4400`.
 
-URLs de producto en `src/environments/environment.ts`:
+URL de la app de NemGym en `src/environments/environment.ts`:
 
-- `inventoryAppUrl` → `http://localhost:4200`.
-- `restaurantAppUrl` → `http://localhost:4201`.
+- `gymAppUrl` → `http://localhost:4300`.
 
 Producción:
 
-- Inventory: `https://neminv.pages.dev`.
-- Restaurant: `https://nemres.pages.dev`.
+- NemGym: `https://nemgym.pages.dev`.
 
 ## Rutas
 
 ```text
-/            Portal: productos + desarrollo a la medida
+/            Landing principal: NemGym, plan gratuito, nosotros y desarrollo a la medida
+/gym         Subpágina de NemGym: descripción, funciones, características y plan
+/planes      Plan gratuito de NemGym (único plan publicado)
+/nosotros    Quiénes somos
+/mision      Misión
+/vision      Visión
 /desarrollo  Servicio de desarrollo a la medida y contacto
-/inventory   Landing de Nemkit Inventory
-/restaurant  Landing de Nemkit Restaurant
-/gym         Landing de Nemkit Gym
+/legal/*     Términos y Condiciones / Política de Datos
 ```
 
 ## Build y despliegue
@@ -62,23 +60,22 @@ Netlify sigue funcionando con `netlify.toml` mientras se completa la migración.
 
 ## Estructura
 
-- `src/app/app.routes.ts`: rutas del portal.
-- `src/app/content/products.ts`: contenido de Inventory, Restaurant y Gym.
+- `src/app/app.routes.ts`: rutas del portal y metadatos SEO por ruta.
+- `src/app/core/seo.service.ts`: actualización dinámica de title, meta, canonical y Open Graph.
+- `src/app/content/products.ts`: contenido de NemGym, plan gratuito y base de la plataforma.
+- `src/app/content/company.ts`: contenido de quiénes somos, misión y visión.
 - `src/app/content/custom.ts`: contenido del servicio de desarrollo a la medida.
-- `src/app/content/contact.ts`: correo de contacto y helper `mailto` compartido.
-  El plan pago vive en `PAID_PLAN` (`products.ts`); con `available: false` se
-  publica como "Próximamente", sin compra ni cobro.
-- `src/app/pages/`: home, desarrollo, Inventory, Restaurant y Gym.
+- `src/app/content/contact.ts`: correo de contacto y helper `mailto`.
+- `src/app/pages/`: home, desarrollo, NemGym, planes, nosotros/misión/visión y legal.
 - `src/app/shared/`: header, footer, tarjetas, visuales y página de producto.
 - `src/styles.css`: sistema visual y estilos del portal.
-- `src/index.html`: SEO, Open Graph y JSON-LD de Inventory y Restaurant.
+- `src/index.html`: SEO base, Open Graph, Twitter y JSON-LD.
 - `public/`: favicon, OG, robots y sitemap.
 
 ## Identidad
 
 - Base oscura: `#070A08`, paneles `#0D1310`, bordes `#1E2A24`,
   textos `#F3F6F4` / `#A6B3AB`.
-- Inventory: verde petróleo `#276650` y acento `#5FA98C`.
-- Restaurant: ámbar/terracota `#B5653A` y acento `#E0A458`.
+- NemGym: acento azul cielo `#7DD3FC` y soporte `#0369A1`.
 - Tipografía: Space Grotesk, Inter y JetBrains Mono.
 - Stack: Angular 19 standalone, TailwindCSS 4 y PrimeNG 19.

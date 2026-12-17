@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     <radialGradient id="glowGreen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 40) rotate(135) scale(520 360)">
-      <stop stop-color="#276650" stop-opacity=".28"/>
+      <stop stop-color="#276650" stop-opacity=".3"/>
       <stop offset="1" stop-color="#276650" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowAmber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 520) rotate(-135) scale(420 260)">
-      <stop stop-color="#B5653A" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#B5653A" stop-opacity="0"/>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 520) rotate(-135) scale(420 260)">
+      <stop stop-color="#0369a1" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#0369a1" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0H0V48" stroke="#ffffff" stroke-opacity=".03"/>
@@ -20,11 +20,10 @@
     <rect width="1200" height="630" fill="#070A08"/>
     <rect width="1200" height="630" fill="url(#grid)"/>
     <rect width="1200" height="630" fill="url(#glowGreen)"/>
-    <rect width="1200" height="630" fill="url(#glowAmber)"/>
+    <rect width="1200" height="630" fill="url(#glowBlue)"/>
 
     <rect x="40" y="34" width="1120" height="562" rx="28" stroke="#1E2A24"/>
 
-    <!-- Logo -->
     <g transform="translate(76 70)">
       <rect x="0" y="0" width="52" height="52" rx="15" fill="#0D1310" stroke="#2A3A32"/>
       <path d="M26 12c-4 0-7 3-7 7 0 2 1 4 3 5-3 1-5 4-5 7 0 4 3 7 7 7h4c4 0 7-3 7-7 0-3-2-6-5-7 2-1 3-3 3-5 0-4-3-7-7-7Z" fill="#5FA98C"/>
@@ -33,56 +32,51 @@
     <text x="146" y="91" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="-1">nemkit</text>
     <text x="147" y="112" fill="#7D8A82" font-family="Courier New, monospace" font-size="11" letter-spacing="3">NEGOCIOS CONECTADOS</text>
 
-    <!-- Eyebrow -->
     <circle cx="82" cy="190" r="4" fill="#5FA98C"/>
-    <text x="96" y="195" fill="#9BA9A0" font-family="Courier New, monospace" font-size="13" letter-spacing="3">DOS PRODUCTOS. UNA MISMA BASE.</text>
+    <text x="96" y="195" fill="#9BA9A0" font-family="Courier New, monospace" font-size="13" letter-spacing="3">SOFTWARE PARA GIMNASIOS + DESARROLLO A LA MEDIDA</text>
 
-    <!-- Headline -->
-    <text x="76" y="292" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-3">Inventory y</text>
-    <text x="76" y="368" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-3">Restaurant.</text>
+    <text x="76" y="292" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-3">Tu gimnasio,</text>
+    <text x="76" y="368" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-3">en movimiento.</text>
 
-    <!-- Subhead -->
-    <text x="80" y="424" fill="#A6B3AB" font-family="Arial, Helvetica, sans-serif" font-size="22">Dos productos para operar tu negocio.</text>
-    <text x="80" y="456" fill="#7D8A82" font-family="Arial, Helvetica, sans-serif" font-size="19">Elige retail simple o restaurante con mesas, cocina y pedidos.</text>
+    <text x="80" y="424" fill="#A6B3AB" font-family="Arial, Helvetica, sans-serif" font-size="22">Clientes, membresías, asistencia, tienda y retención.</text>
+    <text x="80" y="456" fill="#7D8A82" font-family="Arial, Helvetica, sans-serif" font-size="19">Plan gratuito para siempre, sin tarjeta. Software a la medida para tu negocio.</text>
 
-    <!-- Product pills -->
     <rect x="80" y="502" width="220" height="46" rx="23" fill="#276650" fill-opacity=".18" stroke="#5FA98C" stroke-opacity=".45"/>
-    <text x="112" y="531" fill="#5FA98C" font-family="Courier New, monospace" font-size="13" font-weight="700" letter-spacing="2">INVENTORY · RETAIL</text>
+    <text x="112" y="531" fill="#5FA98C" font-family="Courier New, monospace" font-size="13" font-weight="700" letter-spacing="2">NEMGYM · GIMNASIOS</text>
 
-    <rect x="320" y="502" width="286" height="46" rx="23" fill="#B5653A" fill-opacity=".16" stroke="#E0A458" stroke-opacity=".45"/>
-    <text x="352" y="531" fill="#E0A458" font-family="Courier New, monospace" font-size="13" font-weight="700" letter-spacing="2">RESTAURANT · COCINA</text>
+    <rect x="320" y="502" width="310" height="46" rx="23" fill="#0369a1" fill-opacity=".18" stroke="#7dd3fc" stroke-opacity=".45"/>
+    <text x="352" y="531" fill="#7dd3fc" font-family="Courier New, monospace" font-size="13" font-weight="700" letter-spacing="2">DESARROLLO A LA MEDIDA</text>
 
-    <!-- Product cards visual -->
     <g transform="translate(790 168)">
       <rect x="0" y="0" width="300" height="150" rx="18" fill="#0D1310" stroke="#1E2A24"/>
-      <text x="22" y="32" fill="#7D8A82" font-family="Courier New, monospace" font-size="10" letter-spacing="2">INVENTORY</text>
-      <text x="22" y="58" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Caja y stock</text>
+      <text x="22" y="32" fill="#7D8A82" font-family="Courier New, monospace" font-size="10" letter-spacing="2">NEMGYM · RESUMEN</text>
+      <text x="22" y="58" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Tu gimnasio en números</text>
       <rect x="22" y="76" width="80" height="44" rx="10" fill="#0A0F0C" stroke="#1E2A24"/>
-      <text x="32" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">PRODUCTOS</text>
-      <text x="32" y="112" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">248</text>
+      <text x="32" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">CLIENTES</text>
+      <text x="32" y="112" fill="#7dd3fc" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">128</text>
       <rect x="112" y="76" width="80" height="44" rx="10" fill="#0A0F0C" stroke="#1E2A24"/>
-      <text x="122" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">AGOTADOS</text>
-      <text x="122" y="112" fill="#F08A7E" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">3</text>
+      <text x="122" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">ASISTENCIA</text>
+      <text x="122" y="112" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">37</text>
       <rect x="202" y="76" width="80" height="44" rx="10" fill="#0A0F0C" stroke="#1E2A24"/>
-      <text x="212" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">STOCK BAJO</text>
-      <text x="212" y="112" fill="#E0B15F" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">8</text>
+      <text x="212" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">EN RIESGO</text>
+      <text x="212" y="112" fill="#E0B15F" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">6</text>
     </g>
 
     <g transform="translate(830 338)">
       <rect x="0" y="0" width="300" height="150" rx="18" fill="#0D1310" stroke="#1E2A24"/>
-      <text x="22" y="32" fill="#7D8A82" font-family="Courier New, monospace" font-size="10" letter-spacing="2">RESTAURANT</text>
-      <text x="22" y="58" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Cocina y mesas</text>
+      <text x="22" y="32" fill="#7D8A82" font-family="Courier New, monospace" font-size="10" letter-spacing="2">PLAN ÚNICO</text>
+      <text x="22" y="58" fill="#F3F6F4" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Gratuito para siempre</text>
       <rect x="22" y="76" width="80" height="44" rx="10" fill="#0A0F0C" stroke="#1E2A24"/>
-      <text x="32" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">PENDIENTES</text>
-      <text x="32" y="112" fill="#E0A458" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">3</text>
+      <text x="32" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">CLIENTES</text>
+      <text x="32" y="112" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">50</text>
       <rect x="112" y="76" width="80" height="44" rx="10" fill="#0A0F0C" stroke="#1E2A24"/>
-      <text x="122" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">PREPARANDO</text>
-      <text x="122" y="112" fill="#E0A458" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">2</text>
+      <text x="122" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">PLANES</text>
+      <text x="122" y="112" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">5</text>
       <rect x="202" y="76" width="80" height="44" rx="10" fill="#0A0F0C" stroke="#1E2A24"/>
-      <text x="212" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">LISTOS</text>
-      <text x="212" y="112" fill="#5FA98C" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">4</text>
+      <text x="212" y="94" fill="#7D8A82" font-family="Courier New, monospace" font-size="8">TARJETA</text>
+      <text x="212" y="112" fill="#7dd3fc" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">No</text>
     </g>
 
-    <text x="80" y="582" fill="#6F8077" font-family="Courier New, monospace" font-size="11" letter-spacing="3">NEMKIT.NETLIFY.APP</text>
+    <text x="80" y="582" fill="#6F8077" font-family="Courier New, monospace" font-size="11" letter-spacing="3">NEMKIT.PAGES.DEV</text>
   </g>
 </svg>

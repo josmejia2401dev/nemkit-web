@@ -1,0 +1,82 @@
+<div class="nk-page nk-page--gym">
+  <section class="nk-hero section-shell">
+    <div class="nk-hero-copy">
+      <p class="eyebrow"><span></span> PLAN ÚNICO · GRATUITO PARA SIEMPRE</p>
+      <h1>Empieza gratis.<br /><em>Sin tarjeta.</em></h1>
+      <p class="nk-hero-description">
+        NemGym tiene un solo plan para empezar: Gratuito y para siempre. Reúne
+        clientes, membresías, asistencia, tienda y reportes sin pagar mensualidad.
+      </p>
+      <ul class="nk-hero-bullets">
+        @for (limit of plan.limits; track limit) {
+          <li><span aria-hidden="true">✓</span>{{ limit }}</li>
+        }
+      </ul>
+      <div class="nk-hero-actions">
+        <a class="button" [href]="product.registerUrl">Empezar gratis <span aria-hidden="true">↗</span></a>
+        <a class="text-link" [href]="product.loginUrl">Ya tengo cuenta</a>
+      </div>
+      <p class="nk-hero-note">Sin tarjeta · Sin permanencia · Plan único</p>
+    </div>
+
+    <article class="nk-plan-card nk-plan-card--featured nk-plan-card--single">
+      <div>
+        <h3>{{ plan.name }}</h3>
+        <p class="nk-plan-price">{{ plan.price }} <small>{{ plan.period }}</small></p>
+        <p class="nk-plan-note">{{ plan.tagline }}</p>
+      </div>
+      <ul>
+        @for (limit of plan.limits; track limit) {
+          <li><span aria-hidden="true">✓</span>{{ limit }}</li>
+        }
+      </ul>
+      <a class="button" [href]="plan.cta.href">{{ plan.cta.label }} <span aria-hidden="true">↗</span></a>
+      <p class="nk-plan-detail">{{ plan.note }}</p>
+    </article>
+  </section>
+
+  <section class="nk-section section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">QUÉ INCLUYE</p>
+      <h2>Todo lo esencial para operar tu gimnasio.</h2>
+      <p>El plan gratuito no recorta la operación diaria: incluye las funciones clave para gestionar tu comunidad y tu negocio.</p>
+    </div>
+    <div class="nk-feature-grid">
+      @for (feature of product.features; track feature.title) {
+        <article class="nk-feature-card">
+          <span class="nk-feature-icon" aria-hidden="true">{{ feature.icon }}</span>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="nk-faq section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+      <h2>Antes de empezar.</h2>
+    </div>
+    <div class="nk-faq-list">
+      @for (item of product.faq; track item.question) {
+        <details>
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </section>
+
+  <section class="nk-final-cta section-shell">
+    <div>
+      <p class="eyebrow">TU SIGUIENTE PASO</p>
+      <h2>Crea tu cuenta y empieza con el plan gratuito.</h2>
+      <p>Sin tarjeta. Configura tus planes y registra a tus primeros clientes hoy.</p>
+    </div>
+    <div class="nk-final-actions">
+      <a class="button" [href]="product.registerUrl">Crear cuenta NemGym <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/gym">Ver funciones de NemGym</a>
+      <a class="text-link" routerLink="/">Volver al inicio</a>
+    </div>
+  </section>
+</div>

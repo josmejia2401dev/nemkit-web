@@ -5,13 +5,6 @@
   --pv-accent-strong: #276650;
 }
 
-:host-context(.pv--restaurant),
-.pv--restaurant {
-  --pv-accent: #e0a458;
-  --pv-accent-soft: rgba(224, 164, 88, 0.14);
-  --pv-accent-strong: #b5653a;
-}
-
 :host-context(.pv--gym),
 .pv--gym {
   --pv-accent: #7dd3fc;

@@ -13,12 +13,13 @@
 
       <div class="nk-hero-actions">
         <a class="button" [href]="product.registerUrl">
-          Crear cuenta <span aria-hidden="true">↗</span>
+          Crear cuenta gratis <span aria-hidden="true">↗</span>
         </a>
         <a class="text-link" [href]="product.loginUrl">Ya tengo cuenta</a>
+        <a class="text-link" routerLink="/planes">Ver plan gratuito</a>
       </div>
 
-      <p class="nk-hero-note">Plan gratuito. Sin tarjeta.</p>
+      <p class="nk-hero-note">Plan gratuito · Sin tarjeta · Sin permanencia</p>
     </div>
 
     <div class="nk-hero-visual">
@@ -39,6 +40,7 @@
     <div class="nk-section-heading">
       <p class="eyebrow">FUNCIONALIDADES</p>
       <h2>Lo que puedes hacer con {{ product.name }}.</h2>
+      <p>Diseñado para el trabajo diario del gimnasio: clientes, cobros, asistencia, tienda y seguimiento.</p>
     </div>
     <div class="nk-feature-grid">
       @for (feature of product.features; track feature.title) {
@@ -46,6 +48,21 @@
           <span class="nk-feature-icon" aria-hidden="true">{{ feature.icon }}</span>
           <h3>{{ feature.title }}</h3>
           <p>{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="nk-section section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">CARACTERÍSTICAS</p>
+      <h2>Ficha clara de {{ product.name }}.</h2>
+    </div>
+    <div class="nk-spec-grid">
+      @for (item of product.characteristics; track item.label) {
+        <article class="nk-spec-card">
+          <small>{{ item.label }}</small>
+          <strong>{{ item.value }}</strong>
         </article>
       }
     </div>
@@ -103,15 +120,12 @@
   <section id="planes" class="nk-plan section-shell">
     <div class="nk-section-heading">
       <p class="eyebrow">PLANES</p>
-      <h2>Empieza gratis. Sube a Básico o Avanzado cuando necesites más.</h2>
-      <p>Las mismas funciones en los tres planes. Cambian los límites, la infraestructura y el soporte.</p>
+      <h2>Un plan simple: Gratuito para siempre.</h2>
+      <p>Sin tarjeta, sin permanencia y con lo esencial para operar desde el primer día.</p>
     </div>
-    <div class="nk-plans-grid">
+    <div class="nk-plans-grid nk-plans-grid--single">
       @for (plan of product.plans; track plan.id) {
-        <article class="nk-plan-card" [class.nk-plan-card--featured]="plan.highlight">
-          @if (plan.badge) {
-            <span class="nk-plan-badge">{{ plan.badge }}</span>
-          }
+        <article class="nk-plan-card nk-plan-card--featured nk-plan-card--single">
           <div>
             <h3>{{ plan.name }}</h3>
             <p class="nk-plan-price">{{ plan.price }} <small>{{ plan.period }}</small></p>
@@ -121,20 +135,8 @@
             @for (limit of plan.limits; track limit) {
               <li><span aria-hidden="true">✓</span>{{ limit }}</li>
             }
-            @if (plan.benefits?.length) {
-              @for (benefit of plan.benefits; track benefit) {
-                <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
-              }
-            }
           </ul>
-          @if (plan.cta.href) {
-            <a class="button" [href]="plan.cta.href">{{ plan.cta.label }} <span aria-hidden="true">↗</span></a>
-          } @else {
-            <button class="button" type="button" disabled>{{ plan.cta.label }}</button>
-          }
-          @if (plan.notify) {
-            <a class="text-link nk-plan-notify" [href]="plan.notify.href">{{ plan.notify.label }}</a>
-          }
+          <a class="button" [href]="plan.cta.href">{{ plan.cta.label }} <span aria-hidden="true">↗</span></a>
           <p class="nk-plan-detail">{{ plan.note }}</p>
         </article>
       }
@@ -163,9 +165,10 @@
       <p>Crea tu cuenta, configura el negocio y empieza a operar con un flujo claro.</p>
     </div>
     <div class="nk-final-actions">
-      <a class="button" [href]="product.registerUrl">Crear cuenta <span aria-hidden="true">↗</span></a>
+      <a class="button" [href]="product.registerUrl">Crear cuenta gratis <span aria-hidden="true">↗</span></a>
       <a class="text-link" [href]="product.loginUrl">Ya tengo cuenta</a>
-      <a class="text-link" routerLink="/">Volver al portal</a>
+      <a class="text-link" routerLink="/planes">Ver plan gratuito</a>
+      <a class="text-link" routerLink="/">Volver al inicio</a>
     </div>
   </section>
 </div>

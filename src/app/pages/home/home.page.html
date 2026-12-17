@@ -1,70 +1,57 @@
 <section class="nk-home-hero section-shell">
   <div class="nk-home-copy">
-    <p class="eyebrow"><span></span> PRODUCTOS + DESARROLLO A LA MEDIDA.</p>
-    <h1>Elige cómo operar.<br /><em>O construyamos tu software.</em></h1>
+    <p class="eyebrow"><span></span> SOFTWARE PARA GIMNASIOS + DESARROLLO A LA MEDIDA</p>
+    <h1>Tu gimnasio, en movimiento.<br /><em>Tu software, a tu medida.</em></h1>
     <p class="nk-home-description">
-      Nemkit reúne tres productos para negocios reales —Inventory, Restaurant y
-      Gym— y un servicio de desarrollo a la medida para lo que no cabe en una
-      plantilla. Agentes de desarrollo, entregables semanales y un alcance claro.
+      NemGym reúne clientes, planes, membresías, pagos, asistencia, tienda y
+      retención en una sola plataforma. Empieza gratis y, si necesitas algo que
+      no cabe en la plantilla, lo construimos contigo.
     </p>
     <div class="nk-home-actions">
-      <a class="button" routerLink="/desarrollo">Desarrollo a la medida <span aria-hidden="true">↗</span></a>
+      <a class="button" routerLink="/gym">Conocer NemGym <span aria-hidden="true">↗</span></a>
       <div class="nk-home-links">
-        <a class="text-link" routerLink="/inventory">Inventory <span aria-hidden="true">↗</span></a>
-        <a class="text-link" routerLink="/restaurant">Restaurant <span aria-hidden="true">↗</span></a>
-        <a class="text-link" routerLink="/gym">Gym <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/planes">Ver plan gratuito <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/desarrollo">Desarrollo a la medida <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="nk-home-proof">
       <span>✓</span> Sin tarjeta
       <i></i>
-      <span>✓</span> Gratis para empezar
+      <span>✓</span> Plan gratuito para siempre
       <i></i>
-      <span>✓</span> Básico próximamente
+      <span>✓</span> Hecho para negocios reales
     </div>
   </div>
 
   <div class="nk-home-visual">
-    <div class="nk-visual-tabs" [class]="'nk-visual-tabs--' + activeVisualId()" role="group" aria-label="Vista previa de los productos">
-      @for (item of heroVisuals; track item.id) {
-        <button
-          type="button"
-          class="nk-visual-tab"
-          [class.is-active]="item.id === activeVisualId()"
-          [attr.aria-pressed]="item.id === activeVisualId()"
-          (click)="activeVisualId.set(item.id)"
-        >
-          {{ item.tab }}
-        </button>
-      }
-    </div>
-    <div class="nk-home-visual-item">
-      <span class="nk-visual-label" role="status" aria-live="polite">{{ activeVisual().label }}</span>
-      <app-product-visual [kind]="activeVisual().kind" [productId]="activeVisual().id" />
-    </div>
+    <span class="nk-visual-label" role="status">GIMNASIO · MEMBRESÍAS, ASISTENCIA Y TIENDA</span>
+    <app-product-visual kind="gym-dashboard" productId="gym" />
   </div>
 </section>
 
-<section class="nk-home-strip" aria-label="Tres productos">
+<section class="nk-home-strip" aria-label="Características de NemGym">
   <div class="section-shell nk-home-strip-inner">
-    <span>UN PRODUCTO PARA CADA OPERACIÓN</span>
-    <strong><i>▦</i> TIENDAS Y RETAIL</strong>
+    <span>UN PRODUCTO PARA OPERAR TU GIMNASIO</span>
+    <strong><i>🏋</i> GIMNASIOS Y ENTRENAMIENTO</strong>
     <b></b>
-    <strong><i>🍽</i> RESTAURANTES Y COCINA</strong>
+    <strong><i>▤</i> MEMBRESÍAS, PAGOS Y TIENDA</strong>
     <b></b>
-    <strong><i>🏋</i> GIMNASIOS Y MEMBRESÍAS</strong>
+    <strong><i>✓</i> ASISTENCIA Y RETENCIÓN</strong>
     <b></b>
-    <strong><i>✓</i> LA MISMA BASE NEMKIT</strong>
+    <strong><i>◉</i> PLAN GRATUITO</strong>
   </div>
 </section>
 
 <section id="productos" class="nk-section section-shell" aria-labelledby="productos-titulo">
   <div class="nk-section-heading">
-    <p class="eyebrow">PRODUCTOS Y SERVICIOS</p>
-    <h2 id="productos-titulo">¿Qué necesita tu negocio hoy?</h2>
-    <p>Elige un producto o construyamos el software que tu operación necesita.</p>
+    <p class="eyebrow">PRODUCTO Y SERVICIO</p>
+    <h2 id="productos-titulo">Empieza con NemGym o construyamos tu software.</h2>
+    <p>Un producto listo para gimnasios y un servicio de desarrollo a la medida para lo que tu negocio necesite.</p>
   </div>
-  <div class="nk-products-grid">
+  <div class="nk-products-grid nk-products-grid--home">
+    @for (product of products; track product.id) {
+      <app-product-card [product]="product" />
+    }
     <article class="nk-product-card nk-product-card--custom">
       <div class="nk-product-card-top">
         <span class="nk-product-icon" aria-hidden="true">⌘</span>
@@ -88,70 +75,14 @@
         <a class="nk-product-login" [href]="custom.mailto">Escríbenos</a>
       </div>
     </article>
-    @for (product of products; track product.id) {
-      <app-product-card [product]="product" />
-    }
-  </div>
-</section>
-
-<section id="comparativa" class="nk-compare section-shell" aria-labelledby="comparativa-titulo">
-  <div class="nk-section-heading">
-    <p class="eyebrow">COMPARATIVA RÁPIDA</p>
-    <h2 id="comparativa-titulo">¿Cuál es para ti?</h2>
-  </div>
-  <div class="nk-compare-grid">
-    <article class="nk-compare-card nk-compare-card--custom">
-      <h3>¿Ninguno encaja?</h3>
-      <p>Si tu operación no cabe en un producto, la construimos contigo.</p>
-      <ul>
-        <li><span>✓</span> Webapps y aplicaciones a la medida.</li>
-        <li><span>✓</span> Automatización de procesos manuales.</li>
-        <li><span>✓</span> Entregables semanales con Scrum.</li>
-        <li><span>✓</span> Bajo costo y acompañamiento cercano.</li>
-      </ul>
-      <a class="text-link" routerLink="/desarrollo">Conocer el servicio <span>↗</span></a>
-    </article>
-    <article class="nk-compare-card nk-compare-card--inventory">
-      <h3>Inventory</h3>
-      <p>Si vendes productos físicos y el cliente pasa a caja.</p>
-      <ul>
-        <li><span>✓</span> Tiendas, papelerías, ferreterías, boutiques.</li>
-        <li><span>✓</span> Ventas de mostrador y domicilios.</li>
-        <li><span>✓</span> Plan separe con 0 %.</li>
-        <li><span>✓</span> Sin cocina ni preparación de pedidos.</li>
-      </ul>
-      <a class="text-link" routerLink="/inventory">Conocer Inventory <span>↗</span></a>
-    </article>
-    <article class="nk-compare-card nk-compare-card--restaurant">
-      <h3>Restaurant</h3>
-      <p>Si tienes mesas, cocina y pedidos que preparar.</p>
-      <ul>
-        <li><span>✓</span> Restaurantes, cafeterías y cocinas.</li>
-        <li><span>✓</span> Mesas, comandas y cocina.</li>
-        <li><span>✓</span> Meseros, cocineros y domicilios.</li>
-        <li><span>✓</span> Recetas e insumos.</li>
-      </ul>
-      <a class="text-link" routerLink="/restaurant">Conocer Restaurant <span>↗</span></a>
-    </article>
-    <article class="nk-compare-card nk-compare-card--gym">
-      <h3>Gym</h3>
-      <p>Si gestionas clientes, membresías y accesos.</p>
-      <ul>
-        <li><span>✓</span> Gimnasios, estudios y boxes.</li>
-        <li><span>✓</span> Planes y membresías con vencimiento.</li>
-        <li><span>✓</span> Pagos, gastos y reportes.</li>
-        <li><span>✓</span> Asistencia y notificaciones por correo.</li>
-      </ul>
-      <a class="text-link" routerLink="/gym">Conocer Gym <span>↗</span></a>
-    </article>
   </div>
 </section>
 
 <section id="plataforma" class="nk-platform section-shell">
   <div class="nk-section-heading">
-    <p class="eyebrow">BASE COMÚN</p>
-    <h2>Tres productos, la misma tranquilidad.</h2>
-    <p>La operación cambia; la base de cuentas, roles y seguridad es la misma.</p>
+    <p class="eyebrow">LA BASE DE NEMGYM</p>
+    <h2>Un producto claro, una base sólida.</h2>
+    <p>La operación de tu gimnasio con cuentas, permisos y seguridad pensadas para trabajar todos los días.</p>
   </div>
   <div class="nk-platform-grid">
     @for (feature of platformFeatures; track feature.title) {
@@ -166,88 +97,54 @@
 
 <section id="planes" class="nk-plans section-shell" aria-labelledby="planes-titulo">
   <div class="nk-section-heading">
-    <p class="eyebrow">PLANES</p>
-    <h2 id="planes-titulo">Gratis para empezar. Básico y Avanzado cuando necesitas más.</h2>
-    <p>Las funciones son las mismas en los tres productos. Básico añade servidores dedicados, el doble de límites y soporte básico; Avanzado amplía los límites y suma acompañamiento.</p>
+    <p class="eyebrow">PLAN ÚNICO</p>
+    <h2 id="planes-titulo">Un solo plan: Gratuito para siempre.</h2>
+    <p>Sin tarjeta y sin permanencia. Empieza con lo esencial para operar tu gimnasio desde el primer día.</p>
   </div>
-  <div class="nk-plans-grid">
-    <article class="nk-plan-card">
+  <div class="nk-plans-grid nk-plans-grid--single">
+    <article class="nk-plan-card nk-plan-card--featured nk-plan-card--single">
       <div>
-        <h3>Gratuito</h3>
-        <p class="nk-plan-price">$0 <small>para siempre</small></p>
-        <p class="nk-plan-note">Lo esencial para operar desde el primer día, sin tarjeta.</p>
+        <h3>{{ plan.name }}</h3>
+        <p class="nk-plan-price">{{ plan.price }} <small>{{ plan.period }}</small></p>
+        <p class="nk-plan-note">{{ plan.tagline }}</p>
       </div>
       <ul>
-        @for (product of products; track product.id) {
-          <li>
-            <span aria-hidden="true">✓</span>
-            {{ product.name.split(" ")[1] }}: {{ product.plans[0].limits.join(" · ") }}
-          </li>
-        }
-        <li><span aria-hidden="true">✓</span>Una cuenta por producto</li>
-      </ul>
-      <a class="button" routerLink="/" fragment="empezar">Empezar gratis <span aria-hidden="true">↗</span></a>
-      <a class="text-link" routerLink="/" fragment="productos">Conoce los productos <span aria-hidden="true">↗</span></a>
-      <p class="nk-plan-detail">Cada producto se registra y opera por separado, con sus propios datos y permisos.</p>
-    </article>
-
-    <article class="nk-plan-card nk-plan-card--featured">
-      <span class="nk-plan-badge">{{ basicPlan.badge }}</span>
-      <div>
-        <h3>{{ basicPlan.name }}</h3>
-        <p class="nk-plan-price">{{ basicPlan.price }} <small>{{ basicPlan.period }}</small></p>
-        <p class="nk-plan-note">{{ basicPlan.tagline }}</p>
-      </div>
-      <ul>
-        @for (benefit of basicPlan.benefits; track benefit) {
-          <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
+        @for (limit of plan.limits; track limit) {
+          <li><span aria-hidden="true">✓</span>{{ limit }}</li>
         }
       </ul>
-      <button class="button" type="button" disabled>Solicitar plan Básico</button>
-      <a class="text-link nk-plan-notify" [href]="basicNotifyHref">Avísame cuando esté disponible</a>
-      <p class="nk-plan-detail">{{ basicPlan.note }}</p>
-    </article>
-
-    <article class="nk-plan-card">
-      <span class="nk-plan-badge">{{ advancedPlan.badge }}</span>
-      <div>
-        <h3>{{ advancedPlan.name }}</h3>
-        <p class="nk-plan-price">{{ advancedPlan.price }} <small>{{ advancedPlan.period }}</small></p>
-        <p class="nk-plan-note">{{ advancedPlan.tagline }}</p>
-      </div>
-      <ul>
-        @for (product of products; track product.id) {
-          <li>
-            <span aria-hidden="true">✓</span>
-            {{ product.name.split(" ")[1] }}: {{ product.plans[2].limits.join(" · ") }}
-          </li>
-        }
-        @for (benefit of advancedPlan.benefits; track benefit) {
-          <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
-        }
-      </ul>
-      <button class="button" type="button" disabled>Solicitar plan Avanzado</button>
-      <a class="text-link nk-plan-notify" [href]="advancedNotifyHref">Avísame cuando esté disponible</a>
-      <p class="nk-plan-detail">{{ advancedPlan.note }}</p>
+      <a class="button" [href]="plan.cta.href">Empezar gratis <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/planes">Ver el plan en detalle <span aria-hidden="true">↗</span></a>
+      <p class="nk-plan-detail">{{ plan.note }}</p>
     </article>
   </div>
 </section>
 
 <section id="nosotros" class="nk-mission section-shell">
   <div class="nk-section-heading">
-    <p class="eyebrow">NOSOTROS</p>
+    <p class="eyebrow">CONOCE NEMKIT</p>
     <h2>Tecnología accesible para negocios que quieren crecer.</h2>
     <p>Nemkit nace para que digitalizar un negocio pequeño no dependa de un gran presupuesto.</p>
   </div>
-  <div class="nk-mv-grid">
-    <article class="nk-mv-card">
-      <span>Misión</span>
-      <p>{{ custom.mission }}</p>
-    </article>
-    <article class="nk-mv-card">
-      <span>Visión</span>
-      <p>{{ custom.vision }}</p>
-    </article>
+  <div class="nk-about-grid">
+    <a class="nk-about-card" routerLink="/nosotros">
+      <span class="nk-about-icon" aria-hidden="true">◉</span>
+      <h3>Quiénes somos</h3>
+      <p>Un equipo que combina desarrollo, agentes de IA y revisión humana para crear software útil y accesible.</p>
+      <strong>Conocer más <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a class="nk-about-card" routerLink="/mision">
+      <span class="nk-about-icon" aria-hidden="true">◎</span>
+      <h3>Misión</h3>
+      <p>Ayudar a pequeños negocios a dejar atrás los procesos manuales con software en la nube y acompañamiento real.</p>
+      <strong>Leer la misión <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a class="nk-about-card" routerLink="/vision">
+      <span class="nk-about-icon" aria-hidden="true">↗</span>
+      <h3>Visión</h3>
+      <p>Ser una compañía reconocida por hacer crecer a las micro y pequeñas empresas con tecnología accesible.</p>
+      <strong>Leer la visión <span aria-hidden="true">↗</span></strong>
+    </a>
   </div>
 </section>
 
@@ -257,9 +154,9 @@
     <h2>De la decisión a la operación.</h2>
   </div>
   <div class="nk-steps-grid">
-    <article><span>01</span><h3>Elige el producto</h3><p>Inventory para tienda; Restaurant para mesas y cocina; Gym para membresías y asistencia.</p></article>
-    <article><span>02</span><h3>Crea tu cuenta</h3><p>Registra el negocio y empieza con el plan gratuito.</p></article>
-    <article><span>03</span><h3>Configura y vende</h3><p>Productos, equipo y primeras operaciones en el mismo día.</p></article>
+    <article><span>01</span><h3>Crea tu cuenta</h3><p>Registra tu gimnasio y empieza con el plan gratuito, sin tarjeta.</p></article>
+    <article><span>02</span><h3>Configura tu operación</h3><p>Define planes, registra clientes y cobra sus membresías.</p></article>
+    <article><span>03</span><h3>Controla y retén</h3><p>Gestiona asistencias, tienda, pagos y clientes que necesitan seguimiento.</p></article>
   </div>
 </section>
 
@@ -281,13 +178,12 @@
 <section id="empezar" class="nk-final-cta section-shell">
   <div>
     <p class="eyebrow">TU SIGUIENTE PASO</p>
-    <h2>Elige un producto o construyamos el tuyo.</h2>
-    <p>Cada app tiene su propio registro; el desarrollo a la medida empieza con una conversación.</p>
+    <h2>Empieza gratis con NemGym o hablemos de tu proyecto.</h2>
+    <p>NemGym se registra en minutos; el desarrollo a la medida empieza con una conversación.</p>
   </div>
   <div class="nk-final-actions">
-    <a class="button" [href]="custom.mailto">Hablemos de tu proyecto <span>↗</span></a>
-    <a class="button button--light" [href]="inventory.registerUrl">Crear cuenta Inventory <span>↗</span></a>
-    <a class="button button--light" [href]="restaurant.registerUrl">Crear cuenta Restaurant <span>↗</span></a>
-    <a class="button button--light" [href]="gym.registerUrl">Crear cuenta Gym <span>↗</span></a>
+    <a class="button" [href]="gym.registerUrl">Crear cuenta NemGym <span aria-hidden="true">↗</span></a>
+    <a class="button button--light" [href]="custom.mailto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+    <a class="text-link" routerLink="/planes">Ver plan gratuito</a>
   </div>
 </section>

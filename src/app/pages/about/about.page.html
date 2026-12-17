@@ -1,0 +1,64 @@
+<div class="nk-page nk-page--gym nk-about">
+  <section class="nk-hero section-shell">
+    <div class="nk-hero-copy">
+      <p class="eyebrow"><span></span> {{ page.eyebrow }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="nk-hero-description">{{ page.lead }}</p>
+      <div class="nk-hero-actions">
+        <a class="button" routerLink="/gym">Conocer NemGym <span aria-hidden="true">↗</span></a>
+        <a class="text-link" routerLink="/planes">Ver plan gratuito</a>
+        <a class="text-link" routerLink="/desarrollo">Desarrollo a la medida</a>
+      </div>
+    </div>
+
+    <aside class="nk-about-aside" aria-label="Resumen">
+      <p class="eyebrow">EN POCAS LÍNEAS</p>
+      @for (paragraph of page.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </aside>
+  </section>
+
+  <section class="nk-section section-shell">
+    <div class="nk-section-heading">
+      <p class="eyebrow">LO QUE NOS DEFINE</p>
+      <h2>Principios que se ven en el producto.</h2>
+    </div>
+    <div class="nk-feature-grid nk-feature-grid--compact">
+      @for (card of page.cards; track card.title) {
+        <article class="nk-feature-card">
+          <span class="nk-feature-icon" aria-hidden="true">{{ card.icon }}</span>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="nk-section section-shell nk-about-more">
+    <div class="nk-section-heading">
+      <p class="eyebrow">CONOCE MÁS DE NEMKIT</p>
+      <h2>Otras secciones del portal.</h2>
+    </div>
+    <div class="nk-about-links">
+      @for (link of links; track link.key) {
+        <a class="nk-about-link" [routerLink]="'/' + link.key" [class.is-current]="link.key === page.key">
+          <strong>{{ link.label }}</strong>
+          <span aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="nk-final-cta section-shell">
+    <div>
+      <p class="eyebrow">SIGUIENTE PASO</p>
+      <h2>{{ page.ctaTitle }}</h2>
+      <p>{{ page.ctaText }}</p>
+    </div>
+    <div class="nk-final-actions">
+      <a class="button" routerLink="/gym">Conocer NemGym <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/">Volver al inicio</a>
+    </div>
+  </section>
+</div>

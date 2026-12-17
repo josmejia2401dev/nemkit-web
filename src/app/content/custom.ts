@@ -91,7 +91,7 @@ export const CUSTOM_DEVELOPMENT = {
   },
   useCases: [
     "Automatizar facturación y cobros",
-    "Digitalizar inventarios y pedidos",
+    "Digitalizar catálogos y pedidos",
     "Portales de clientes y autoservicio",
     "Integraciones con correo o WhatsApp",
     "Tableros de control y reportes",

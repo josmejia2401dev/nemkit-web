@@ -16,20 +16,18 @@
       </span>
       <span class="brand-name">nemkit<span>negocios conectados</span></span>
     </a>
-    <p>Inventory, Restaurant, Gym y desarrollo a la medida. Una misma base para crecer.</p>
+    <p>NemGym y desarrollo a la medida. Software accesible para hacer crecer tu negocio.</p>
   </div>
 
   <div class="footer-links">
+    <a routerLink="/gym">NemGym</a>
+    <a routerLink="/planes">Plan gratuito</a>
+    <a routerLink="/nosotros">Quiénes somos</a>
+    <a routerLink="/mision">Misión</a>
+    <a routerLink="/vision">Visión</a>
     <a routerLink="/desarrollo">Desarrollo a la medida</a>
-    <a routerLink="/inventory">Inventory</a>
-    <a routerLink="/restaurant">Restaurant</a>
-    <a routerLink="/gym">Gym</a>
-    <a [href]="inventory.loginUrl">Entrar a Inventory</a>
-    <a [href]="restaurant.loginUrl">Entrar a Restaurant</a>
-    <a [href]="gym.loginUrl">Entrar a Gym</a>
-    <a routerLink="/" fragment="productos">Productos</a>
-    <a routerLink="/" fragment="plataforma">Plataforma</a>
-    <a routerLink="/" fragment="planes">Planes</a>
+    <a [href]="gym.loginUrl">Entrar a NemGym</a>
+    <a [href]="gym.registerUrl">Crear cuenta gratis</a>
     <a [href]="custom.mailto">Hablemos: {{ custom.email }}</a>
     <a routerLink="/legal/terminos">Términos y Condiciones</a>
     <a routerLink="/legal/privacidad">Política de Datos</a>
